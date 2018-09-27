@@ -1221,7 +1221,7 @@ Request sample for **state block**:
 Parameters for **state block**:
 * balance: **final** balance for account after block creation, formatted in 'raw' units using a decimal integer. If balance is less than previous, block is considered as send subtype!
 * wallet (optional): The wallet ID that the account the block is being created for is in.
-* account (optional): The account the block is being created for (xrb_youraccount)ю
+* account (optional): The account the block is being created for (xrb_youraccount).
 * key (optional): Instead of using "wallet" & "account" parameters, you can directly pass in a private key.
 * source (optional): The block hash of the source of funds for this receive block (the send block that this receive block will pocket).
 * destination (optional): The account that the sent funds should be accessible to.
