@@ -18,25 +18,23 @@
             "network_message": "false",
             "network_publish": "false", // Track blocks you publish to
             "network_packet": "false", // Track packets origin
-            "network_keepalive": "false",
+            "network_keepalive": "false", // Track keepalive messages
+            "network_node_id_handshake": "false", // Track node_id messages
             "node_lifetime_tracing": "false",
             "insufficient_work": "true",
             "log_rpc": "true", // Track RPC your node execute
             "bulk_pull": "false", // Bootstrap related logging
             "work_generation_time": "true",
             "log_to_cerr": "false",
-            "max_size": "16777216",
+            "max_size": "16777216", // Max size of logs before old files deletion. Default is 16MB 
             "rotation_size": "4194304", // Size of Log File before rotation in bytes, Default is 4MB 
-            "version": "2",
-            "work_peers": "",
+            "version": "(int)", // Logging config version
             "vote": "false", // Track voting activities
             "flush": "true"  // Setting this to false gives better performance, but may lose entries on crashes.
         },
         "work_peers": "", // Delegate a node your hash work, you need to get RPC access to that node
         "preconfigured_peers": [ // List of defaults peers to connect on boot
             "rai.raiblocks.net",
-            "raiblockscommunity.net",
-            "64.137.172.219",
             "138.201.94.249"
         ],
         "preconfigured_representatives": [ // List of defaults representatives, which you delegate voting weight, of your wallet
@@ -49,21 +47,25 @@
             "xrb_1anrzcuwe64rwxzcco8dkhpyxpi8kd7zsjc1oeimpc3ppca4mrjtwnqposrs",
             "xrb_1hza3f7wiiqa7ig3jczyxj5yo86yegcmqk3criaz838j91sxcckpfhbhhra1"
         ],
-        "inactive_supply": "0", 
+        "online_weight_minimum": "60000000000000000000000000000000000000", // Online weight minimum required to confirm block
+        "online_weight_quorum": "50", // Percentage of votes required to rollback blocks
         "password_fanout": "1024", 
         "io_threads": "4", 
         "work_threads": "4", // PoW work threads. By deafault all available CPU threads, set lower value for 24/7 services
         "callback_address": "::ffff:127.0.0.1", // Callback IP address, in sample IPv4 localhost
         "callback_port": "17076", // Callback port
         "callback_target": "/", // Callback target, in sample root of callback listening server
-        "bootstrap_connections": "16" // Multi-connection bootstrap. Should be a power of 2.
+        "bootstrap_connections": "16", // Multi-connection bootstrap. Should be a power of 2.
+        "bootstrap_connections_max": "4", // Allowed incoming bootstrap connections count. Lower value save IOPS & bandwidth. 64 recommended for high-end fast nodes, 0 for HDD home users,
+        "lmdb_max_dbs": "128" // Maximum open DBs (MAX_DBS https://lmdb.readthedocs.io/en/release/), increase default if more than 100 wallets required
     },
     "rpc": {
         "address": "::ffff:127.0.0.1", // Allowed IP for RPC connection
         "port": "7076", // Default RPC port
         "enable_control": "true", // Enable particular RPC command like: send, account_create, etc...
         "frontier_request_limit": "16384", 
-        "chain_request_limit": "16384" 
+        "chain_request_limit": "16384",
+        "max_json_depth": "20" // prevent JSON overflow. Default recommended
     },
     "rpc_enable": "true", // Enable or disable RPC
     "opencl_enable": "false", // Enable GPU hashing
