@@ -14,7 +14,7 @@ _-- please note: using docker has been recommended as a faster method of install
 ## Build Boost 
 ### Option 1
 * Inside `raiblocks` directory
-* Run `sh ci/bootstrap_boost.sh`
+* Run `sh util/bootstrap_boost.sh`
 * This will build Boost at `/usr/local/boost/`
 * That's it!
 ### Option 2
