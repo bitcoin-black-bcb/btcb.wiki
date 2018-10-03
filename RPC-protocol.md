@@ -195,7 +195,7 @@ Response:
 
 ### Optional "representative", "weight", "pending"  
 _version 9.0+_   
-Additionally returns representative, voting weight, pending balance for account   
+Booleans, false by default. Additionally returns representative, voting weight, pending balance for account   
 Request:  
 ```
 {  
@@ -242,7 +242,7 @@ Response:
 
 ### Optional disabling work generation  
 _version 9.0+_  
-Disables work generation after creating account  
+Boolean, false by default. Disables work generation after creating account  
 Request:  
 ```
 {  
@@ -415,7 +415,7 @@ Response:
 ```
 ### Optional "work"  
 _version 9.0+_  
-Uses **work** value for block from external source  
+Work value (64 bit, 16 hexadecimal digits). Uses **work** value for block from external source  
 
 ## Account weight  
 Returns the voting weight for **account**  
@@ -482,7 +482,7 @@ Response:
 ```
 ### Optional enabling work generation  
 _version 11.2+_  
-Enables work generation after creating accounts  
+Boolean, false by default. Enables work generation after creating accounts  
 Request:  
 ```
 {  
@@ -534,7 +534,7 @@ Response:
 ```  
 ### Optional "threshold"  
 _version 8.0+_   
-Returns a list of pending block hashes with amount more or equal to **threshold**   
+Number (128 bit, decimal). Returns a list of pending block hashes with amount more or equal to **threshold**   
 Request:  
 ```
 {  
@@ -558,7 +558,7 @@ Response:
 ```  
 ### Optional "source"  
 _version 9.0+_   
-Returns a list of pending block hashes with amount and source accounts   
+Boolean, false by default. Returns a list of pending block hashes with amount and source accounts   
 Request:  
 ```
 {  
@@ -588,7 +588,7 @@ Response:
 ```  
 ### Optional "include_active"
 _version 15.0+_   
-Include active blocks without finished confirmations 
+Boolean, false by default. Include active blocks without finished confirmations 
 Request:  
 ```
 {  
@@ -704,7 +704,7 @@ Response:
 ### Optional "pending", "source", "balance"
 _pending, source: version 9.0+_
 _balance: version 12.0+_
-Additionally checks if block is pending, returns source account for receive & open blocks (0 for send & change blocks), and returns the balance of the account at the time of the block.
+Booleans, false by default. Additionally checks if block is pending, returns source account for receive & open blocks (0 for send & change blocks), and returns the balance of the account at the time of the block.
 Request:  
 ```
 {  
@@ -896,7 +896,7 @@ Response:
 ```   
    
 ### Optional "announcements"  
-Number. Returns only active elections with equal or higher announcements count. Useful to find long running elections   
+Number, 0 by default. Returns only active elections with equal or higher announcements count. Useful to find long running elections   
 
 ## Confirmation history  
 _version 12.0+_   
@@ -1295,7 +1295,7 @@ Response:
 }
 ```  
 ### Optional "representative", "weight", "pending"  
-Additionally returns representative, voting weight, pending balance for each account   
+Booleans, false by default. Additionally returns representative, voting weight, pending balance for each account   
 Request:  
 ```
 {  
@@ -1327,10 +1327,10 @@ Response:
 ```  
 ### Optional "modified_since"  
 _version 11.0+_   
-Return only accounts modified in local database after specific timestamp   
+UNIX timestamp (number), 0 by default. Return only accounts modified in local database after specific timestamp   
 
 ### Optional "sorting"  
-Additional sorting accounts in descending order   
+Boolean, false by defaul. Additional sorting accounts in descending order   
 
 ## Offline signing  (create block)
 _enable_control required, version 9.0+_  
@@ -1489,7 +1489,7 @@ Response sample for **change block**:
 }
 ```  
 ### Optional "work"  
-Uses **work** value for block from external source  
+Work value (64 bit, 16 hexadecimal digits). Uses **work** value for block from external source  
 
 ## Payment begin
 Begin a new payment session. Searches wallet for an account that's marked as available and has a 0 balance. If one is found, the account number is returned and is marked as unavailable. If no account is found, a new account is created, placed in the wallet, and returned.  
@@ -1583,7 +1583,7 @@ Response:
 ```
 ### Optional "force"  
 _version 13.1+_  
-Manually forcing fork resolution if processed block is not accepted as fork
+Boolean, false by default. Manually forcing fork resolution if processed block is not accepted as fork
 
 
 ## Receive  
@@ -1606,7 +1606,7 @@ Response:
 ```
 ### Optional "work"  
 _version 9.0+_  
-Uses **work** value for block from external source  
+Work value (64 bit, 16 hexadecimal digits). Uses **work** value for block from external source  
 
 ## Receive minimum  
 _enable_control required, version 8.0+_   
@@ -1661,10 +1661,10 @@ Response:
 ```
 ### Optional "count"  
 _version 9.0+_   
-Returns a list of pairs of representative and its voting weight up to **count**    
+Number. Returns a list of pairs of representative and its voting weight up to **count**    
 ### Optional "sorting"  
 _version 9.0+_   
-Additional sorting represetntatives in descending order     
+Boolean, false by default. Additional sorting represetntatives in descending order     
 
 
 ## Representatives online  
@@ -1742,7 +1742,7 @@ Response:
 ```   
 ### Optional "sources"  
 _version 8.0+_   
-Additionally rebroadcast source chain blocks for receive/open up to **sources** depth   
+Boolean, false by default. Additionally rebroadcast source chain blocks for receive/open up to **sources** depth   
 Request:  
 ```
 {  
@@ -1765,7 +1765,7 @@ Response:
 
 ### Optional "destinations"  
 _version 8.0+_   
-Additionally rebroadcast destination chain blocks from receive up to **destinations** depth   
+Boolean, false by default. Additionally rebroadcast destination chain blocks from receive up to **destinations** depth   
 Request:  
 ```
 {  
@@ -1877,7 +1877,7 @@ In the future, the response may also indicate if the block is new. However, that
 
 ### Optional "work"  
 _version 9.0+_  
-Uses **work** value for block from external source  
+Work value (64 bit, 16 hexadecimal digits). Uses **work** value for block from external source  
 Request:  
 ```
 {  
@@ -2073,7 +2073,7 @@ Response:
 ```   
 ### Optional "threshold"  
 _version 8.0+_   
-Returns a list of pending block hashes with amount more or equal to **threshold**  
+Number (128 bit, decimal). Returns a list of pending block hashes with amount more or equal to **threshold**  
 Request:  
 ```
 {  
@@ -2093,7 +2093,7 @@ Response:
 ```  
 ### Optional "source"  
 _version 9.0+_   
-Returns a list of pending block hashes with amount and source accounts   
+Boolean, false by default. Returns a list of pending block hashes with amount and source accounts   
 Request:  
 ```
 {  
@@ -2116,7 +2116,7 @@ Response:
 ```  
 ### Optional "include_active"
 _version 15.0+_   
-Include active blocks without finished confirmations 
+Boolean, false by default. Include active blocks without finished confirmations 
 Request:  
 ```
 {  
@@ -2269,7 +2269,7 @@ Response:
 ```
 ### Optional disabling work generation  
 _version 9.0+_  
-Disables work generation after adding account  
+Boolean, false by default. Disables work generation after adding account  
 Request:  
 ```
 {  
@@ -2326,7 +2326,7 @@ Response:
 ```
 ### Optional "threshold"  
 _version 9.0+_   
-Returns wallet accounts balances more or equal to **threshold**   
+Number (128 bit, decimal). Returns wallet accounts balances more or equal to **threshold**   
 
 ## Wallet change seed  
 _enable_control required_  
@@ -2477,7 +2477,7 @@ Response:
 }
 ```  
 ### Optional "representative", "weight", "pending"  
-Additionally returns representative, voting weight, pending balance for each account   
+Booleans, false by default. Additionally returns representative, voting weight, pending balance for each account   
 Request:  
 ```
 {  
@@ -2507,7 +2507,7 @@ Response:
 }
 ```  
 ### Optional "modified_since"  
-Return only accounts modified in local database after specific timestamp   
+UNIX timestamp (number), 0 by default. Return only accounts modified in local database after specific timestamp   
 
 ## Wallet pending  
 _enable_control required, version 8.0+_   
@@ -2530,7 +2530,7 @@ Response:
 }
 ```  
 ### Optional "threshold"  
-Returns a list of pending block hashes with amount more or equal to **threshold**   
+Number (128 bit, decimal). Returns a list of pending block hashes with amount more or equal to **threshold**   
 Request:  
 ```
 {  
@@ -2554,7 +2554,7 @@ Response:
 ```  
 ### Optional "source"  
 _version 9.0+_   
-Returns a list of pending block hashes with amount and source accounts   
+Boolean, false by default. Returns a list of pending block hashes with amount and source accounts   
 Request:  
 ```
 {  
@@ -2584,7 +2584,7 @@ Response:
 ```  
 ### Optional "include_active"
 _version 15.0+_   
-Include active blocks without finished confirmations 
+Boolean, false by default. Include active blocks without finished confirmations 
 Request:  
 ```
 {  
@@ -2756,8 +2756,7 @@ Response:
 
 ### Optional "use_peers"
 _version 14.0+_
-
-If the optional `use_peers` parameter is set to `true`, then the node will query its work peers (if it has any).
+Boolean, false by default. If the optional `use_peers` parameter is set to `true`, then the node will query its work peers (if it has any).
 Without this parameter, the node will only generate work locally.
 
 ## Work get
