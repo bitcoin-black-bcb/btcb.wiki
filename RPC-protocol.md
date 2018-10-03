@@ -43,7 +43,10 @@ The RPC protocol accepts JSON HTTP POST requests. The following are RPC commands
     * [Rai to raw](#rai-to-raw)
 * Confirmation
     * [Confirm block](#block-confirm)
+    * [Active confirmations](#confirmation-active)
     * [Confirmation history](#confirmation-history)
+    * [Confirmation info](#confirmation-info)
+    * [Confirmation quorum](#confirmation-quorum)
 * Delegators
     * [Delegators](#delegators)
     * [Delegators count](#delegators-count) 
@@ -874,6 +877,27 @@ Response:
 }
 ```
 
+## Confirmation active  
+_version 16.0+_   
+Returns list of active elections roots. Find info about specific root with [confirmation_info](#confirmation-info)  
+Request:  
+```
+{  
+  "action": "confirmation_active"      
+}
+```  
+Response:  
+```
+{    
+   "confirmations": [
+       "8031B600827C5CC05FDC911C28BBAC12A0E096CCB30FA8324F56C123676281B2"   
+   ]
+}
+```   
+   
+### Optional "announcements"  
+Number. Returns only active elections with equal or higher announcements count. Useful to find long running elections   
+
 ## Confirmation history  
 _version 12.0+_   
 Returns hash & tally weight for recent elections winners   
@@ -897,6 +921,85 @@ Response:
         }   
    ]
 }
+```   
+
+## Confirmation info  
+_version 16.0+_   
+Returns info about active election by **root**. Including announcements count, last winner (initially local ledger block), total tally of voted representatives, concurrent blocks with tally & block contents for each  
+Request:  
+```
+{  
+  "action": "confirmation_info",    
+  "root": "F8BA8CBE61C679231EB06FA03A0CD7CFBE68746396CBBA169BD9E12725682B44"    
+}
+```  
+Response:  
+```
+{    
+    "announcements": "1",   
+    "last_winner": "36CC459675E9FB2DB960C330BAFECB50132DB0394E83C14C7D1359ACB17F5BD2",   
+    "total_tally": "66508449034656215696897986086066451444",   
+    "blocks": {   
+        "36CC459675E9FB2DB960C330BAFECB50132DB0394E83C14C7D1359ACB17F5BD2": {   
+            "tally": "66508449034656215696897986086066451444",   
+            "contents": "{\n    \"type\": \"state\",\n    \"account\": \"xrb_3mi58wc8p7uptp5gmt8k4wb5qbizm6chx9rzqi7cybbyxdh38cktw9o65883\",\n    \"previous\": \"F8BA8CBE61C679231EB06FA03A0CD7CFBE68746396CBBA169BD9E12725682B44\",\n    \"representative\": \"xrb_3o7uzba8b9e1wqu5ziwpruteyrs3scyqr761x7ke6w1xctohxfh5du75qgaj\",\n    \"balance\": \"61202000000000000000000000000\",\n    \"link\": \"CA24AAAA4BEA37D611EC72ABD283113AC133E3DBF8A7A557CFCA4CF9B354932C\",\n    \"link_as_account\": \"xrb_3kj6oco6qtjqtrayrwodtc3j4gp38hjxqy79nodwzkkez8sob6sezmmct61s\",\n    \"signature\": \"744B338DBCDFC2C4849DA44C468EEF99338F1D2D6BADFF20C0F54CB2DE759B512AFE41010EB212CE67D98E10635C2C08AEA517940862EB7DC58E8DFA43B2B408\",\n    \"work\": \"e6d5a6ec29db25d6\"\n}\n"   
+        }   
+    }   
+}   
+```   
+
+### Optional "contents"  
+Boolean, true by default. Disable contents for each block   
+
+### Optional "representatives"  
+Boolean, false by default. Returns list of votes representatives & its weights for each block   
+Request:  
+```
+{  
+  "action": "confirmation_info",    
+  "root": "F8BA8CBE61C679231EB06FA03A0CD7CFBE68746396CBBA169BD9E12725682B44",   
+  "representatives": "true"   
+}
+```  
+Response:  
+```
+{    
+    "announcements": "1",   
+    "last_winner": "36CC459675E9FB2DB960C330BAFECB50132DB0394E83C14C7D1359ACB17F5BD2",   
+    "total_tally": "66508449034656215696897986086066451444",   
+    "blocks": {   
+        "36CC459675E9FB2DB960C330BAFECB50132DB0394E83C14C7D1359ACB17F5BD2": {   
+            "tally": "66508449034656215696897986086066451444",   
+            "contents": "{\n    \"type\": \"state\",\n    \"account\": \"xrb_3mi58wc8p7uptp5gmt8k4wb5qbizm6chx9rzqi7cybbyxdh38cktw9o65883\",\n    \"previous\": \"F8BA8CBE61C679231EB06FA03A0CD7CFBE68746396CBBA169BD9E12725682B44\",\n    \"representative\": \"xrb_3o7uzba8b9e1wqu5ziwpruteyrs3scyqr761x7ke6w1xctohxfh5du75qgaj\",\n    \"balance\": \"61202000000000000000000000000\",\n    \"link\": \"CA24AAAA4BEA37D611EC72ABD283113AC133E3DBF8A7A557CFCA4CF9B354932C\",\n    \"link_as_account\": \"xrb_3kj6oco6qtjqtrayrwodtc3j4gp38hjxqy79nodwzkkez8sob6sezmmct61s\",\n    \"signature\": \"744B338DBCDFC2C4849DA44C468EEF99338F1D2D6BADFF20C0F54CB2DE759B512AFE41010EB212CE67D98E10635C2C08AEA517940862EB7DC58E8DFA43B2B408\",\n    \"work\": \"e6d5a6ec29db25d6\"\n}\n",   
+            "representatives": {   
+                "xrb_3pczxuorp48td8645bs3m6c3xotxd3idskrenmi65rbrga5zmkemzhwkaznh": "15542840930304007355829653636255997615",   
+                "xrb_1stofnrxuz3cai7ze75o174bpm7scwj9jn3nxsn8ntzg784jf1gzn1jjdkou": "10262330414015196177405695154517720446",   
+                ...    
+                "xrb_151jp8kuecdqq3pudrucx4hk5a6nri1fr7r6sbie8zc1ygid1cc4387q9g45": "0"   
+            }   
+        }   
+    }   
+}   
+```   
+
+## Confirmation quorum  
+_version 16.0+_   
+Returns information about node elections settings & observed network state: delta tally required to rollback block, percentage of online weight for delta, minimum online weight to confirm block, currently observed online total weight, known peers total weight   
+Request:  
+```
+{  
+  "action": "confirmation_quorum"      
+}
+```  
+Response:  
+```
+{
+    "quorum_delta": "41469707173777717318245825935516662250",   
+    "online_weight_quorum_percent": "50",   
+    "online_weight_minimum": "60000000000000000000000000000000000000",   
+    "online_stake_total": "82939414347555434636491651871033324568",   
+    "peers_stake_total": "69026910610720098597176027400951402360"    
+}   
 ```   
 
 ## Delegators  
