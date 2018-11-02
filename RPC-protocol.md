@@ -2013,8 +2013,8 @@ Response:
 ```
 
 ## Retrieve node versions 
-Returns version information for RPC, Store & Node (Major & Minor version)  
-_RPC Version always retruns "1" as of 13/01/2018_  
+Returns version information for RPC, Store, Protocol (network) & Node (Major & Minor version)  
+_RPC Version always retruns "1" as of 01/11/2018_  
 Request:  
 ```
 {  
@@ -2025,8 +2025,9 @@ Response:
 ```
 {  
   "rpc_version" : "1",
-  "store_version" : "2",
-  "node_vendor" : "RaiBlocks 7.5.0"
+  "store_version": "11",
+  "protocol_version": "15",
+  "node_vendor": "RaiBlocks 17.0"
 }
 ```
 
