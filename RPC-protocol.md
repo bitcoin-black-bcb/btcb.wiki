@@ -68,6 +68,8 @@ The RPC protocol accepts JSON HTTP POST requests. The following are RPC commands
 * Node
     * [Retrieve node versions](#retrieve-node-versions)
     * [Stop node](#stop-node)
+    * [Node ID](#node-id)
+    * [Delete node ID](#delete-node-id)
 * Payments
     * [Payment begin](#payment-begin)
     * [Payment end](#payment-end)
@@ -1490,6 +1492,42 @@ Response sample for **change block**:
 ```  
 ### Optional "work"  
 Work value (64 bit, 16 hexadecimal digits). Uses **work** value for block from external source  
+
+## Node ID
+_enable_control required, version 17.0+    
+This is an internal/diagnostic RPC, do not rely on its interface being stable_   
+Derive prive, public keys and account number from node ID
+Request:  
+```
+{  
+    "action": "node_id"  
+}
+```  
+Response:  
+```
+{  
+    "private": "2AD75C9DC20EA497E41722290C4DC966ECC4D6C75CAA4E447961F918FD73D8C7",  
+    "public": "78B11E1777B8E7DF9090004376C3EDE008E84680A497C0805F68CA5928626E1C",  
+    "as_account": "xrb_1y7j5rdqhg99uyab1145gu3yur1ax35a3b6qr417yt8cd6n86uiw3d4whty3"  
+}
+```  
+
+## Delete node ID
+_enable_control required, version 17.0+    
+This is an internal/diagnostic RPC, do not rely on its interface being stable_   
+Removing node ID (restart required to take effect)
+Request:  
+```
+{  
+    "action": "node_id_delete"  
+}
+```  
+Response:  
+```
+{  
+    "deleted": "1"  
+}
+```  
 
 ## Payment begin
 Begin a new payment session. Searches wallet for an account that's marked as available and has a 0 balance. If one is found, the account number is returned and is marked as unavailable. If no account is found, a new account is created, placed in the wallet, and returned.  
