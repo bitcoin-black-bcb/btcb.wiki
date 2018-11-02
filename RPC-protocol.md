@@ -879,7 +879,7 @@ Response:
 
 ## Confirmation active  
 _version 16.0+_   
-Returns list of active elections roots. Find info about specific root with [confirmation_info](#confirmation-info)  
+Returns list of active elections roots (excluting stopped & aborted elections). Find info about specific root with [confirmation_info](#confirmation-info)  
 Request:  
 ```
 {  
