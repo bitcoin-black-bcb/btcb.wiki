@@ -1004,6 +1004,11 @@ Response:
 }   
 ```   
 
+### Optional "peer_details"  
+_version 17.0+_ 
+
+Boolean, false by default. If true, add account/ip/rep weight for each peer considered in the summation of *peers_stake_total*.
+
 ## Delegators  
 _version 8.0+_   
 Returns a list of pairs of delegator names given **account** a representative and its balance  
