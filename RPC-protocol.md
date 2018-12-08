@@ -33,7 +33,9 @@ The RPC protocol accepts JSON HTTP POST requests. The following are RPC commands
     * [Retrieve multiple blocks](#retrieve-multiple-blocks)
 * Bootstrap
     * [Bootstrap](#bootstrap)
+    * [Lazy bootstrap](#lazy-bootstrap)
     * [Multi-connection bootstrap](#multi-connection-bootstrap)
+    * [Bootstrap status](#bootstrap-status)
 * Conversion
     * [Krai from raw](#krai-from-raw)
     * [Krai to raw](#krai-to-raw)
@@ -845,6 +847,25 @@ Response:
 }
 ```
 
+## Lazy bootstrap  
+_version 17.0+_   
+Initialize lazy bootstrap with given block **hash**   
+Request:  
+```
+{  
+  "action": "bootstrap_lazy",  
+  "hash": "FF0144381CFF0B2C079A115E7ADA7E96F43FD219446E7524C48D1CC9900C4F17"  
+}
+```  
+Response:  
+```
+{
+  "started": "1"  
+}
+```
+### Optional "force"
+Boolean, false by default. Manually force closing of all current bootstraps  
+
 ## Multi-connection bootstrap  
 Initialize multi-connection bootstrap to random peers   
 Request:  
@@ -857,6 +878,37 @@ Response:
 ```
 {
   "success": ""  
+}
+```
+
+## Bootstrap status  
+_version 17.0+    
+This is an internal/diagnostic RPC, do not rely on its interface being stable_   
+Returning status of current bootstrap attempt
+Request:  
+```
+{  
+  "action": "bootstrap_status"  
+}
+```  
+Response:  
+```
+{
+    "clients": "5790",   
+    "pulls": "141065",   
+    "pulling": "3",   
+    "connections": "16",   
+    "idle": "0",   
+    "target_connections": "64",   
+    "total_blocks": "536820",   
+    "lazy_mode": "true",   
+    "lazy_blocks": "423388",   
+    "lazy_state_unknown": "2",   
+    "lazy_balances": "0",   
+    "lazy_pulls": "0",   
+    "lazy_stopped": "644",   
+    "lazy_keys": "449",   
+    "lazy_key_1": "A86EB2B479AAF3CD531C8356A1FBE3CB500DFBF5BF292E5E6B8D1048DE199C32"   
 }
 ```
 
@@ -901,7 +953,8 @@ Response:
 Number, 0 by default. Returns only active elections with equal or higher announcements count. Useful to find long running elections   
 
 ## Confirmation history  
-_version 12.0+_   
+_version 12.0+  
+duration, confirmation_stats: version 17.0+_   
 Returns hash, tally weight & election duration (in seconds) for recent elections winners. Also returns stats: count of elections in history (limited to 2048) & average duration time   
 Request:  
 ```
