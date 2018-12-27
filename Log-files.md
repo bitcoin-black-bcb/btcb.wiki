@@ -1,4 +1,4 @@
-Windows: C:\Users\<username>\AppData\Local\RaiBlocks\log  
-**or** %LOCALAPPDATA%\RaiBlocks\log  
-OSX: /Users//Library/RaiBlocks/log  
-Linux: ~/RaiBlocks/log  
+Windows: C:\Users\<username>\AppData\Local\Nano\log  
+**or** %LOCALAPPDATA%\Nano\log  
+OSX: /Users//Library/Nano/log  
+Linux: ~/Nano/log  
