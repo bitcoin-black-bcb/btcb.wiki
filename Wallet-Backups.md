@@ -44,17 +44,17 @@ From a docker node you can do:
 Pick or create a wallet to import the file in to.  
 
 ```bash
-sudo docker run -it -v ~:/root clemahieu/rai_node /rai_node --wallet_list
+sudo docker run -it -v ~:/root nanocurrency/nano /usr/bin/rai_node --wallet_list
 ```  
 Copy the backup file into the RaiBlocks directory in your home directory.  
 
 ```bash
-sudo docker run -it -v ~:/root clemahieu/rai_node /rai_node --wallet_import --file=/root/RaiBlocks/{{backup.json}} --wallet={{destination wallet}} --password={{password}}
+sudo docker run -it -v ~:/root nanocurrency/nano /usr/bin/rai_node --wallet_import --file=/root/RaiBlocks/{{backup.json}} --wallet={{destination wallet}} --password={{password}}
 ```
 or
 ```bash
-sudo docker exec {{docker instance id}} /rai_node --wallet_list
+sudo docker exec {{docker instance id}} /usr/bin/rai_node --wallet_list
 ```
 ```bash
-sudo docker exec {{docker instance id}} /rai_node --wallet_import --file=/root/RaiBlocks/{backup.json} --wallet={{destination wallet}} --password={{password}}
+sudo docker exec {{docker instance id}} /usr/bin/rai_node --wallet_import --file=/root/RaiBlocks/{backup.json} --wallet={{destination wallet}} --password={{password}}
 ```
