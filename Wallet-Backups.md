@@ -11,12 +11,12 @@ If you need to reload this seed into your wallet in the future, you can do so th
 If you run a docker container, you can backup the seed via the command line.  First list the wallets attached to this node with the command:  
 
 ```bash
-sudo docker run -it -v ~:/root clemahieu/rai_node /rai_node --wallet_list
+sudo docker run -it -v ~:/root nanocurrency/nano /usr/bin/rai_node --wallet_list
 ```
 
 Then you can list the wallet seed and adhoc private keys with the command:  
 ```bash
-sudo docker run -it -v ~:/root clemahieu/rai_node /rai_node --wallet_decrypt_unsafe --wallet={{wallet}} --password={{password}}
+sudo docker run -it -v ~:/root nanocurrency/nano /usr/bin/rai_node --wallet_decrypt_unsafe --wallet={{wallet}} --password={{password}}
 ```  
 # Old ad-hoc wallets:
 Wallet backups are created in RaiBlocks/backups written on 5-minute intervals.
