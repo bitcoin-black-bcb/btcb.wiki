@@ -80,7 +80,7 @@
 
 ###  Windows
 ```bash
-C:\Users\<user>\AppData\Local\RaiBlocks\
+C:\Users\<user>\AppData\Local\Nano\
 ```  
 ###  OSX
 ```bash

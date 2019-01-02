@@ -23,7 +23,7 @@ Wallet backups are created in RaiBlocks/backups written on 5-minute intervals.
 ## Backup Location:  
 ### Windows: 
 ```bash
-C:\Users\<user>\AppData\Local\RaiBlocks\backup
+C:\Users\<user>\AppData\Local\Nano\backup
 ```  
 
 ### OSX: 

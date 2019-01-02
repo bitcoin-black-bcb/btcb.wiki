@@ -17,7 +17,7 @@ This guide explains how to create a cold or air-gapped wallet. If you wish to st
 
 # User data locations
 
-* Windows: C:\Users<user>\AppData\Local\RaiBlocks
+* Windows: C:\Users<user>\AppData\Local\Nano
 * OSX: /Users/username/Library/Nano
 * Linux: ~/Nano
 
