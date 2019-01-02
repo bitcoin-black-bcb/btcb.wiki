@@ -28,12 +28,12 @@ C:\Users\<user>\AppData\Local\RaiBlocks\backup
 
 ### OSX: 
 ```bash
-/Users/<user>/Library/RaiBlocks/backup
+/Users/<user>/Library/Nano/backup
 ```
 
 ### Linux: 
 ```bash
-~/RaiBlocks/backup  
+~/Nano/backup  
 ```
 The default password is empty.  At the top of your wallet, it will tell you if your wallet has an empty password.  It can be changed in Settings -> Change Password.  If you change your password the next backup interval will contain the newly encrypted wallet.
 
@@ -49,12 +49,12 @@ sudo docker run -it -v ~:/root nanocurrency/nano /usr/bin/nano_node --wallet_lis
 Copy the backup file into the RaiBlocks directory in your home directory.  
 
 ```bash
-sudo docker run -it -v ~:/root nanocurrency/nano /usr/bin/nano_node --wallet_import --file=/root/RaiBlocks/{{backup.json}} --wallet={{destination wallet}} --password={{password}}
+sudo docker run -it -v ~:/root nanocurrency/nano /usr/bin/nano_node --wallet_import --file=/root/Nano/{{backup.json}} --wallet={{destination wallet}} --password={{password}}
 ```
 or
 ```bash
 sudo docker exec {{docker instance id}} /usr/bin/nano_node --wallet_list
 ```
 ```bash
-sudo docker exec {{docker instance id}} /usr/bin/nano_node --wallet_import --file=/root/RaiBlocks/{backup.json} --wallet={{destination wallet}} --password={{password}}
+sudo docker exec {{docker instance id}} /usr/bin/nano_node --wallet_import --file=/root/Nano/{backup.json} --wallet={{destination wallet}} --password={{password}}
 ```

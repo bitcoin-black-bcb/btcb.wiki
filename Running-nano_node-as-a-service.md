@@ -3,8 +3,8 @@
 **To enable RPC for node edit [config.json](https://github.com/nanocurrency/nano-node/wiki/config.json) after first launch**   
 
     ./nano_node --daemon  
-    sed -i 's/"rpc_enable": "false"/"rpc_enable": "true"/g' ~/RaiBlocks/config.json   
-    sed -i 's/"enable_control": "false"/"enable_control": "true"/g' ~/RaiBlocks/config.json  
+    sed -i 's/"rpc_enable": "false"/"rpc_enable": "true"/g' ~/Nano/config.json   
+    sed -i 's/"enable_control": "false"/"enable_control": "true"/g' ~/Nano/config.json  
 
 **Launch nano_node in test mode**   
 

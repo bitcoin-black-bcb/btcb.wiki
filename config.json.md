@@ -84,11 +84,11 @@ C:\Users\<user>\AppData\Local\RaiBlocks\
 ```  
 ###  OSX
 ```bash
-/Users/<user>/Library/RaiBlocks/
+/Users/<user>/Library/Nano/
 ```
 ### Linux
 ```bash
-/home/<user>/RaiBlocks/
+/home/<user>/Nano/
 ```
 
 ## Configuration Options

@@ -9,8 +9,8 @@
 
 
     Windows: C:\Users\<user>\AppData\Local\RaiBlocks\
-    OSX: /Users/<user>/Library/RaiBlocks/
-    Linux: /home/<user>/RaiBlocks/
+    OSX: /Users/<user>/Library/Nano/
+    Linux: /home/<user>/Nano/
 
 Some users desire to change the blockchain download location, be it as a result of a full disk, interrupts impacting responsiveness or whatever - whilst a solution is available for the nogui nano_node (see https://github.com/nanocurrency/nano-node/issues/79), no concrete solution is available for the GUI client. However, a workaround can be acheived via the use of symbolic links. Here is a short and sweet tutorial for the windows builds - I trust that Linux users will know how to create symlinks :] (as for OSX, I don't own a machine that runs it).
 1. Rename/delete the RaiBlocks folder in your appdata Local folder (if you haven't run the wallet yet, skip this step). This is necessary because the command to create a symbolic link in windows will fail if the the input directory already exists.

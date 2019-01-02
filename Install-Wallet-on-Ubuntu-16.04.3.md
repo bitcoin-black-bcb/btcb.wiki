@@ -47,9 +47,9 @@ If you don't want to run this each time you can setup an alias to do this for yo
 
 * **Error starting nano exception while running wallet: No such node (Wallet)**
 
-If you get this error, it might be related to pre-existing configuration file issues on your system. You can try the following to generate a fresh configuration (your existing/older configuration will be under ~/RaiBlocks.old). **Please be careful with the following if you already run a wallet, as these details will be forgotten by the nano_wallet due to starting with a fresh configuration:**
+If you get this error, it might be related to pre-existing configuration file issues on your system. You can try the following to generate a fresh configuration (your existing/older configuration will be under ~/Nano.old). **Please be careful with the following if you already run a wallet, as these details will be forgotten by the nano_wallet due to starting with a fresh configuration:**
 
-    mv ~/RaiBlocks{,.old}
+    mv ~/Nano{,.old}
     nano_wallet
 
 * **Wallet crashes with an `Aborted (core dumped)` error**

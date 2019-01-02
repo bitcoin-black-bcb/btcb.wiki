@@ -31,7 +31,7 @@ _Press ctrl+c to kill process_
 
 ### Update config.json
 ````
-nano ~/RaiBlocks/config.json
+nano ~/Nano/config.json
 ````
 Change: "rpc_enable": "true"
 Save and quit
