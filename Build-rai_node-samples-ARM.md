@@ -1,1 +1,1 @@
-[Moved](https://github.com/nanocurrency/nano-node/wiki/Build-rai_node-samples-ARM)
+[Moved](https://github.com/nanocurrency/nano-node/wiki/Build-nano_node-samples-ARM)
