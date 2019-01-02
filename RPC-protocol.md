@@ -2970,7 +2970,7 @@ Response:
 ```  
 
 ## RPC callback
-Send JSON POST requests with every confirmed block to callback server _http://callback_address:callback_port<callback_target>_ defined in [config.json](https://github.com/clemahieu/raiblocks/wiki/config.json). Callback target should include a leading slash. Block object is returned as a string [issue/749](https://github.com/nanocurrency/nano-node/issues/749) 
+Send JSON POST requests with every confirmed block to callback server _http://callback_address:callback_port<callback_target>_ defined in [config.json](https://github.com/nanocurrency/nano-node/wiki/config.json). Callback target should include a leading slash. Block object is returned as a string [issue/749](https://github.com/nanocurrency/nano-node/issues/749) 
 Sample:  
 https://localhost:8080/callback  
 

@@ -5,7 +5,7 @@ Nano is written in C++14 and supports Linux, macOS and Windows.
 ### Libraries
 We use Boost to help us write efficient cross platform code, including the async IO library for networking (asio)
 
-Make sure you have the correct [Boost version](https://github.com/clemahieu/raiblocks/search?utf8=%E2%9C%93&q=find_package+%28Boost&type=) installed.
+Make sure you have the correct [Boost version](https://github.com/nanocurrency/nano-node/search?utf8=%E2%9C%93&q=find_package+%28Boost&type=) installed.
 
 ### Submodules
 * cryptopp: Provides the implementation for blake2, AES and other cryptographic schemes.
@@ -24,7 +24,7 @@ CMake is used to generate build files and project files for various IDE's.
 
 Please familiarize yourself with basic cmake usage, such as how to change cache variables via the command line, ccmake or CMake GUI. This is much more convenient that editing the CMakeLists.txt file directly.
 
-Build instructions are located here: https://github.com/clemahieu/raiblocks/wiki/Build-Instructions
+Build instructions are located here: https://github.com/nanocurrency/nano-node/wiki/Build-Instructions
 
 # Testing
 

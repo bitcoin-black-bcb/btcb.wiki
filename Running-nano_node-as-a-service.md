@@ -1,6 +1,6 @@
 * See [this GitHub gist for a tutorial on getting nano_node running on an Ubuntu EC2 instance](https://gist.github.com/numtel/96dd51106f0e7e25c50dcf4a4f119499).
 
-**To enable RPC for node edit [config.json](https://github.com/clemahieu/raiblocks/wiki/config.json) after first launch**   
+**To enable RPC for node edit [config.json](https://github.com/nanocurrency/nano-node/wiki/config.json) after first launch**   
 
     ./nano_node --daemon  
     sed -i 's/"rpc_enable": "false"/"rpc_enable": "true"/g' ~/RaiBlocks/config.json   
@@ -47,7 +47,7 @@
     sudo systemctl enable nano_node
     
     
-**To manage node, use [RPC commands](https://github.com/clemahieu/raiblocks/wiki/RPC-protocol) or [CLI](https://github.com/clemahieu/raiblocks/wiki/Command-line-interface)**  
+**To manage node, use [RPC commands](https://github.com/nanocurrency/nano-node/wiki/RPC-protocol) or [CLI](https://github.com/nanocurrency/nano-node/wiki/Command-line-interface)**  
 
 ***
 

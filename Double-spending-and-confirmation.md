@@ -18,12 +18,12 @@ A fork is when a misbehaved client creates two or more specifically crafted bloc
 # Simple fork resolution
 Forks are easier to resolve when more time has passed between publishing branches.  If all nodes in the network have seen a block and a fork is published, the fork is quickly rejected.
 
-![Easy confirmation](https://github.com/clemahieu/raiblocks/blob/master/images/confirmation%20-%20easy.gif)
+![Easy confirmation](https://github.com/nanocurrency/nano-node/blob/master/images/confirmation%20-%20easy.gif)
 
 # Complex fork resolution
 Forks are the worst when there is very little time between when they're published.  Fork resolution exponentially converges over time and fork existence can be detected within a couple seconds.  Upon detection, receivers can insert a delay or elect to never receive blocks that have a fork.
 
-![Complex confirmation](https://github.com/clemahieu/raiblocks/blob/master/images/confirmation%20-%20complex.gif)
+![Complex confirmation](https://github.com/nanocurrency/nano-node/blob/master/images/confirmation%20-%20complex.gif)
 
 # Fork avoidance
 The vulnerable accounts in a fork situation are the forked account itself as well as any account that receives from the malicious account after the fork.  During the vote process if an existing block is voted out, all dependent blocks are rolled back in order to accommodate the winning block.  Unlike existing cryptocurrency systems, this rollback only affects the account involved in the fork instead of affecting all transactions during a time period.  
