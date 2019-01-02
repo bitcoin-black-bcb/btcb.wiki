@@ -15,9 +15,9 @@ Make sure you have the correct [Boost version](https://github.com/nanocurrency/n
 
 ### Qt Wallet
 
-To build the GUI, set the RAIBLOCKS_GUI flag in cmake, The desktop wallet uses Qt5, but without the MOC compiler. Hence, you cannot use the signals and slots mechanism.
+To build the GUI, set the NANO_GUI flag in cmake, The desktop wallet uses Qt5, but without the MOC compiler. Hence, you cannot use the signals and slots mechanism.
 
-The majority of the Qt wallet code resides in the `qt` subproject, while the QApplication startup code resides in `rai_wallet`
+The majority of the Qt wallet code resides in the `qt` subproject, while the QApplication startup code resides in `nano_wallet`
 
 ### Using CMake
 CMake is used to generate build files and project files for various IDE's.
@@ -34,17 +34,17 @@ If you add new functionality, please consider adding a test to avoid regressions
 
 The easiest way to get started writing your first test is to base it off one of the existing tests. You'll find these in the `core_test` directory.
 
-Make sure the RAIBLOCKS_TEST cache variable in cmake is set. You should also switch the ACTIVE_NETWORK variable to rai_test_network. 
+Make sure the NANO_TEST cache variable in cmake is set. You should also switch the ACTIVE_NETWORK variable to nano_test_network. 
 
 ### Run tests before creating a pull request
 
 Please run the tests before submitting a PR. Go to the build directory and run the core_test binary.
 
-If you get a lot of failures, such as "frontier_req.begin" failing, make sure ACTIVE_NETWORK is set to `rai_test_network`
+If you get a lot of failures, such as "frontier_req.begin" failing, make sure ACTIVE_NETWORK is set to `nano_test_network`
 
 # GitHub and working with the team
 
-Communication is the key to working together efficiently. A good way to get in touch with the developers is to join the development channel on [Discord](https://chat.raiblocks.net/). If you have an idea of an improvement or new feature, consider discussing it first with the team, either on Discord, or by adding an issue. Maybe someone is already working on it, or have suggestions on how to improve on the idea. 
+Communication is the key to working together efficiently. A good way to get in touch with the developers is to join the development channel on [Discord](https://chat.nano.org/). If you have an idea of an improvement or new feature, consider discussing it first with the team, either on Discord, or by adding an issue. Maybe someone is already working on it, or have suggestions on how to improve on the idea. 
 
 **Do NOT discuss potential security vulnerabilities on the issue tracker, public forums or open discussion channels**
 
@@ -133,7 +133,7 @@ Your code will be reviewed with security in mind, but please do your part before
 * Use static analysis tools, such as valgrind, XCode instrumentation, linters and sanitizers. These tools are also great for debugging crashes and performance problems.
 
 # General tips for contributors
-* Read the [white paper](raiblocks.net/media/RaiBlocks_Whitepaper__English.pdf)
+* Read the [white paper](https://nano.org/media/RaiBlocks_Whitepaper__English.pdf)
 * Peruse the code and don't be shy about asking questions if there are parts you don't understand.
 * Make sure you understand the GitHub workflow.
 * Participate in the community by reading and replying to GitHub issues, Reddit posts and tweets. This gives you a great insight into the pain points that exists with the software.

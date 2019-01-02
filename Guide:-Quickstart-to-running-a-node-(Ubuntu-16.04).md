@@ -25,7 +25,7 @@ tar xvf nano-11.2.0-Linux.tar.bz2
 
 ### Initiate nano_node to generate ~/Nano
 ````
- ./rai-11.2.0-Linux/bin/nano_node --daemon
+ ./nano-node-11.2.0-Linux/bin/nano_node --daemon
 ````
 _Press ctrl+c to kill process_
 
@@ -39,10 +39,10 @@ Save and quit
 
 ### Find the path of the nano_node binary, as well as the user it will be run by
 ````
-cd ~/rai-11.2.0-Linux/bin/
+cd ~/nano-node-11.2.0-Linux/bin/
 pwd -P
 ````
-This should output something similar to: /home/stanley/rai-11.2.0-Linux/bin
+This should output something similar to: /home/stanley/nano-node-11.2.0-Linux/bin
 Write down this path for our service file in a future step
 
 ````
@@ -65,7 +65,7 @@ Description=RaiBlocks node service
 After=network.target
 
 [Service]
-ExecStart=/home/stanley/rai-11.2.0-Linux/bin/nano_node --daemon #Update this with the link copied from the last step
+ExecStart=/home/stanley/nano-node-11.2.0-Linux/bin/nano_node --daemon #Update this with the link copied from the last step
 Restart=on-failure
 User=stanley #This user from the last step
 Group=stanley #The group from the last step
@@ -88,7 +88,7 @@ sudo systemctl enable nano_node
 
 ### Create a symlink to nano_node to easily access later
 ````
-ln -s ~/rai-11.2.0-Linux/bin/nano_node /usr/local/sbin/nano_node
+ln -s ~/nano-node-11.2.0-Linux/bin/nano_node /usr/local/sbin/nano_node
 ````
 
 ### Voila!

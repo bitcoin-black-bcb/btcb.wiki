@@ -26,8 +26,8 @@ cd ..
 ### Building nano_node
 
 ```bash
-git clone --recursive https://github.com/nanocurrency/nano-node.git rai_build   
-cd rai_build   
+git clone --recursive https://github.com/nanocurrency/nano-node.git nano_build   
+cd nano_build   
 cmake -DBOOST_ROOT=../[boost] -G "Unix Makefiles"   
 make nano_node   
 cp nano_node ../nano_node && cd .. && ./nano_node --diagnostics   
