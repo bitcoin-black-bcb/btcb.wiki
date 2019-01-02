@@ -90,7 +90,7 @@ Depending on transaction intent, the "link" field is multipurpose for "block_cre
 
 In the completed, signed transaction json, the "link" field is *always* hexidecimal.
 
-## rai_node RPC Calls
+## nano_node RPC Calls
 Since this is largely a backend change; most RPC commands will remain unchanged. One notable difference, however, is the "block_create" command for off-line signing.
 
 If you would like to follow along; the values used in these examples are:
@@ -142,7 +142,7 @@ Response:
     "block": "{\n    \"type\": \"state\",\n    \"account\": \"xrb_3igf8hd4sjshoibbbkeitmgkp1o6ug4xads43j6e4gqkj5xk5o83j8ja9php\",\n    \"previous\": \"0000000000000000000000000000000000000000000000000000000000000000\",\n    \"representative\": \"xrb_3p1asma84n8k84joneka776q4egm5wwru3suho9wjsfyuem8j95b3c78nw8j\",\n    \"balance\": \"1\",\n    \"link\": \"1EF0AD02257987B48030CC8D38511D3B2511672F33AF115AD09E18A86A8355A8\",\n    \"link_as_account\": \"xrb_19qion34cye9pk153m6f93ajtgs747mkyexh47ff39iro3oa8ofa43o4zwx4\",\n    \"signature\": \"593D865DDCC6018F197C0EACD15E5CED3DAF134EDFAF6553DB9C1D0E11DBDCBBE1B01E1A4C6D4378289567E59BA122DA5BFD49729AA6C2B0FC9E592A546B4F09\",\n    \"work\": \"0000000000000000\"\n}\n"
 }
 ```
-The only curious field in the response is "link_as_account". This is if the "link" field were to be interpreted as a 256-bit public key and translated into an xrb_ address. This field is only provided for convenience; when the completed block json is processed and broadcasted to the network, this field is stripped away. If you are creating and signing your own blocks external to rai_node, you do not need to include a "link_as_account" field.
+The only curious field in the response is "link_as_account". This is if the "link" field were to be interpreted as a 256-bit public key and translated into an xrb_ address. This field is only provided for convenience; when the completed block json is processed and broadcasted to the network, this field is stripped away. If you are creating and signing your own blocks external to nano_node, you do not need to include a "link_as_account" field.
 
 ##### Example 2) Receive
 5 Nano is sent to ``xrb_3igf8hd4sjshoibbbkeitmgkp1o6ug4xads43j6e4gqkj5xk5o83j8ja9php`` and that the send block hash was ``B2EC73C1F503F47E051AD72ECB512C63BA8E1A0ACC2CEE4EA9A22FE1CBDB693F``. The corresponding receive block on the account-chain would be:
@@ -249,7 +249,7 @@ If you choose to implement your own signing; the order of data (in bytes) to has
 The digital signing algorithm (which internally applies another Blake2b hashing) is applied on the resulting digest. Make sure that your private key uses the correct partnering public key while signing; signing with an incorrect public key may leak information about your private key.
 
 ## Deployment
-State Blocks began deployment in v11 of the rai_node software. The update procedure was conducted via two canary blocks:
+State Blocks began deployment in v11 of the nano_node software. The update procedure was conducted via two canary blocks:
 
 | Hash | Function |
 | ---- | ---------|
