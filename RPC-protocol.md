@@ -1809,7 +1809,7 @@ Response:
 
 ## Wallet representative set  
 _enable_control required_  
-Sets the default **representative** for **wallet**  
+Sets the default **representative** for **wallet** _(used only for new accounts, already existing accounts use already set representatives)_  
 Request:  
 ```
 {  
