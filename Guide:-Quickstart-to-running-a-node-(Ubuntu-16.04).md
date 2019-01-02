@@ -61,7 +61,7 @@ sudo nano /etc/systemd/system/nano_node.service
 ### Service file
 ````
 [Unit]
-Description=RaiBlocks node service
+Description=Nano node service
 After=network.target
 
 [Service]

@@ -40,7 +40,7 @@ _-- please note: using docker has been recommended as a faster method of install
 * BOOST_CUSTOM ON (use bundled FindBoost.cmake for boost 1.66 on Windows commit 8fd47b20dca0c9fc82c5c4d240432503d6fb11a4+)
 * NANO_SIMD_OPTIMIZATIONS OFF (Enable CPU-specific SIMD optimization: SSE/AVX or NEON, e.g.)
 
-## Build RaiBlocks
+## Build Nano
 * `git submodule update --init --recursive`
 * Generate with cmake then build with your compiler
 * (*nix) to build node without GUI execute: `make nano_node`
@@ -51,7 +51,7 @@ _-- please note: using docker has been recommended as a faster method of install
 * (Windows) `cpack -G "NSIS"`
 * (*nix) `cpack -G "TBZ2"`
 
-## Testing RaiBlocks
+## Testing Nano
 * In order to run the tests, the corresponding CMake variable must be set: `-D NANO_TEST=ON`.
 * With this variable set, make will also build test files, and will produce `core_test` and `slow_test` binaries, which can be executed like `./core_test`.
 * To run a node on the test network, set CMake variable: `-DACTIVE_NETWORK=nano_test_network`

@@ -1,7 +1,7 @@
-The end goal we hope is that all Raiblocks code is free from encumbrance to use in any software public or private.  Raiblocks has an optional GUI components that dynamically links against the QT library participating in their LGPL library license.  This component is not required for the Raiblocks core.  
+The end goal we hope is that all Nano code is free from encumbrance to use in any software public or private.  Nano has an optional GUI components that dynamically links against the QT library participating in their LGPL library license.  This component is not required for the Nano core.  
   
-# Raiblocks code  
-Raiblocks is released under a 2-clause BSD license.  
+# Nano code  
+Nano is released under a 2-clause BSD license.  
   
 # Third party licenses  
 ED25519 - Public domain http://ed25519.cr.yp.to/software.html  

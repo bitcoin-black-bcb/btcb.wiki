@@ -27,7 +27,7 @@
 >_Paste your specific user, group, path settings (example)_   
     
     [Unit]
-    Description=RaiBlocks node service
+    Description=Nano node service
     After=network.target
     
     [Service]

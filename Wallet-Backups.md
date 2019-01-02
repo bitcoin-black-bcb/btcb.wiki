@@ -19,7 +19,7 @@ Then you can list the wallet seed and adhoc private keys with the command:
 sudo docker run -it -v ~:/root nanocurrency/nano /usr/bin/nano_node --wallet_decrypt_unsafe --wallet={{wallet}} --password={{password}}
 ```  
 # Old ad-hoc wallets:
-Wallet backups are created in RaiBlocks/backups written on 5-minute intervals.
+Wallet backups are created in Nano/backups written on 5-minute intervals.
 ## Backup Location:  
 ### Windows: 
 ```bash
@@ -46,7 +46,7 @@ Pick or create a wallet to import the file in to.
 ```bash
 sudo docker run -it -v ~:/root nanocurrency/nano /usr/bin/nano_node --wallet_list
 ```  
-Copy the backup file into the RaiBlocks directory in your home directory.  
+Copy the backup file into the Nano directory in your home directory.  
 
 ```bash
 sudo docker run -it -v ~:/root nanocurrency/nano /usr/bin/nano_node --wallet_import --file=/root/Nano/{{backup.json}} --wallet={{destination wallet}} --password={{password}}

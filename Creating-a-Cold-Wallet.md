@@ -26,7 +26,7 @@ This guide explains how to create a cold or air-gapped wallet. If you wish to st
 0. We assume you have your hot wallet loaded.
 1. Backup your hot wallet. This can be done in one of three ways. Either (a) by going to `Accounts->Backup/Clipboard wallet seed` and then storing that seed somewhere, (b) by copying one of the backups in the user data location, or (c) by simply copying ALL of the user data to some other folder.  To avoid having to re-sync, I recommend option (c). If you never synced, pick your poison.
 2. Close Nano wallet, make sure it's closed.  
-3. Delete everything in your RaiBlocks user data directory.
+3. Delete everything in your Nano user data directory.
 4. Open Nano wallet. Create new account(s) if necessary for the number of cold accounts you want.
 5. Backup the seed and address(es), again by going to `Accounts->Backup/Clipboard wallet seed`. This is your cold wallet seed--it's the only thing you really need. It's also worth taking down the account addresses by using the `copy` button in the top right of the window.
 6. Repeat step 2 and 3.  Did you store your seed somewhere? Good.
