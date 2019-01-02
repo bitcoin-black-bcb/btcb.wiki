@@ -18,7 +18,7 @@
 
 ### Build nano_wallet
 
-    git clone --recursive https://github.com/nanocurrency/raiblocks.git rai_build   
+    git clone --recursive https://github.com/nanocurrency/nano-node.git rai_build   
     cd rai_build
     git submodule update --init --recursive
     cmake -G "Unix Makefiles" -DRAIBLOCKS_GUI=ON -DBOOST_ROOT=../[boost]/

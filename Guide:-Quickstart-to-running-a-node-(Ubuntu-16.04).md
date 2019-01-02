@@ -19,7 +19,7 @@ sudo ./b2 install
 ### Download and extract nano node
 ````
 cd ~
-wget https://github.com/nanocurrency/raiblocks/releases/download/V11.2/nano-11.2.0-Linux.tar.bz2
+wget https://github.com/nanocurrency/nano-node/releases/download/V11.2/nano-11.2.0-Linux.tar.bz2
 tar xvf nano-11.2.0-Linux.tar.bz2
 ````
 

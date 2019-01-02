@@ -644,7 +644,7 @@ Response:
 }
 ```
 
-Note: The `Balance` is a uint128. However, it will be a hex-encoded (like `0000000C9F2C9CD04674EDEA40000000` for [1 Mxrb](https://github.com/nanocurrency/raiblocks/wiki/Distribution,-Mining-and-Units)) when the block is a *Send Block*. If the block is a *State-Block*, the same `Balance` will be a numeric-string (like `1000000000000000000000000000000`).
+Note: The `Balance` is a uint128. However, it will be a hex-encoded (like `0000000C9F2C9CD04674EDEA40000000` for [1 Mxrb](https://github.com/nanocurrency/nano-node/wiki/Distribution,-Mining-and-Units)) when the block is a *Send Block*. If the block is a *State-Block*, the same `Balance` will be a numeric-string (like `1000000000000000000000000000000`).
 
 ## Retrieve multiple blocks  
 Retrieves a json representations of **blocks**  
@@ -1996,7 +1996,7 @@ Request:
 
 ## Statistics
 _version 12.2+_  
-For configuration and other details, please see [Statistics](https://github.com/nanocurrency/raiblocks/wiki/Statistics)
+For configuration and other details, please see [Statistics](https://github.com/nanocurrency/nano-node/wiki/Statistics)
 
 Request counters:
 ```
@@ -2970,7 +2970,7 @@ Response:
 ```  
 
 ## RPC callback
-Send JSON POST requests with every confirmed block to callback server _http://callback_address:callback_port<callback_target>_ defined in [config.json](https://github.com/clemahieu/raiblocks/wiki/config.json). Callback target should include a leading slash. Block object is returned as a string [issue/749](https://github.com/nanocurrency/raiblocks/issues/749) 
+Send JSON POST requests with every confirmed block to callback server _http://callback_address:callback_port<callback_target>_ defined in [config.json](https://github.com/clemahieu/raiblocks/wiki/config.json). Callback target should include a leading slash. Block object is returned as a string [issue/749](https://github.com/nanocurrency/nano-node/issues/749) 
 Sample:  
 https://localhost:8080/callback  
 
