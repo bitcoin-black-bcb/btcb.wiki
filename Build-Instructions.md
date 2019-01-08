@@ -1,6 +1,6 @@
 _-- please note: using docker has been recommended as a faster method of installation: https://github.com/nanocurrency/nano-node/wiki/Docker-node --_
 ## Required source
-* [Boost 1.66](http://www.boost.org/users/history/version_1_66_0.html) extracted to [boost.src] (OR `sh nano-node/util/build_prep/bootstrap_boost.sh`)
+* [Boost 1.66](http://www.boost.org/users/history/version_1_66_0.html) extracted to [boost.src] (OR `sh nano-node/util/build_prep/bootstrap_boost.sh -m`)
 * (wallet) [Qt 5.x open source edition](https://www1.qt.io/download-open-source/) extracted to [qt.src]
 * Nano node source in [nano-node.src]
 
