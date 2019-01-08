@@ -63,7 +63,7 @@ cd ..
 ```bash
 wget -O boost_1_67_0.tar.gz https://netix.dl.sourceforge.net/project/boost/boost/1.67.0/boost_1_67_0.tar.gz   
 tar xzvf boost_1_67_0.tar.gz && cd boost_1_67_0   
-./bootstrap.sh --with-libraries=filesystem,iostreams,log,program_options,thread   
+./bootstrap.sh --with-libraries=filesystem,log,program_options,thread   
 ./b2 --prefix=../[boost] link=static install   
 cd ..
 ```
@@ -97,7 +97,7 @@ sudo apt-get install g++ make cmake -y
 wget -O boost_1_66_0.tar.gz https://dl.bintray.com/boostorg/release/1.66.0/source/boost_1_66_0.tar.gz  
 tar xzvf boost_1_66_0.tar.gz  
 cd boost_1_66_0  
-./bootstrap.sh  
+./bootstrap.sh --with-libraries=filesystem,log,program_options,thread   
 ./b2 --prefix=../[boost] link=static install  
 cd ..
 
@@ -122,7 +122,7 @@ make nano_node
 ```
 git clone https://github.com/nanocurrency/nano-node.git
 cd nano-node 
-sh util/build_prep/bootstrap_boost.sh
+sh util/build_prep/bootstrap_boost.sh -m
 git submodule update --init --recursive
 cmake -DBOOST_ROOT=../[boost]/ -G "Unix Makefiles"
 make
