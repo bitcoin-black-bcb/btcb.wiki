@@ -18,7 +18,7 @@ sudo apt-get install git cmake g++ curl wget
 wget -O boost_1_66_0.tar.gz https://netix.dl.sourceforge.net/project/boost/boost/1.66.0/boost_1_66_0.tar.gz   
 tar xzvf boost_1_66_0.tar.gz   
 cd boost_1_66_0   
-./bootstrap.sh --with-libraries=filesystem,iostreams,log,program_options,thread   
+./bootstrap.sh --with-libraries=filesystem,log,program_options,thread   
 ./b2 --prefix=../[boost] link=static install   
 cd ..
 ```
