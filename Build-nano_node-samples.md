@@ -122,7 +122,7 @@ make nano_node
 ```
 git clone https://github.com/nanocurrency/nano-node.git
 cd nano-node 
-sh ci/bootstrap_boost.sh
+sh util/build_prep/bootstrap_boost.sh
 git submodule update --init --recursive
 cmake -DBOOST_ROOT=../[boost]/ -G "Unix Makefiles"
 make
