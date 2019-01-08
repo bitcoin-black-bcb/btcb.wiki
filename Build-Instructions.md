@@ -39,6 +39,7 @@ _-- please note: using docker has been recommended as a faster method of install
 * CRYPTOPP_CUSTOM ON (more conservative building of Crypto++ for wider range of systems)
 * BOOST_CUSTOM ON (use bundled FindBoost.cmake for boost 1.66 on Windows commit 8fd47b20dca0c9fc82c5c4d240432503d6fb11a4+)
 * NANO_SIMD_OPTIMIZATIONS OFF (Enable CPU-specific SIMD optimization: SSE/AVX or NEON, e.g.)
+* NANO_SECURE_RPC ON (to build node with TLS)
 
 ## Build Nano
 * `git submodule update --init --recursive`
