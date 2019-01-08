@@ -14,12 +14,12 @@ _-- please note: using docker has been recommended as a faster method of install
 ## Build Boost 
 ### Option 1
 * Inside `nano-node` directory
-* Run `sh util/build_prep/bootstrap_boost.sh`
-* This will build Boost at `/usr/local/boost/`
+* Run `sh util/build_prep/bootstrap_boost.sh -m`
+* This will build the required Boost libraries at `/usr/local/boost/`
 * That's it!
 ### Option 2
 * Inside [boost.src]
-* Run `./bootstrap.sh`
+* Run `./bootstrap.sh --with-libraries=filesystem,log,program_options,thread  ` 
 * Run `./b2 --prefix=[boost] --build-dir=[boost.build] link=static install`
 * (Windows) An additional b2 option `address-model=64` for x64 builds
 
