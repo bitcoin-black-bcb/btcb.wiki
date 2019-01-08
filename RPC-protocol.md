@@ -2501,6 +2501,7 @@ Request:
 Response:  
 ```
 {  
+  "destroyed": "1"
 }
 ```
 
