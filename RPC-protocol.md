@@ -2455,6 +2455,10 @@ Response:
 }
 ```
 
+### Optional "count"  
+_version 18.0+_   
+Number, 0 by default. Manually set **count** of accounts to restore from seed    
+
 ## Wallet contains  
 Check whether **wallet** contains **account**  
 Request:  
