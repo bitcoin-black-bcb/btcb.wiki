@@ -9,13 +9,13 @@ https://docs.docker.com/engine/installation
 ### Pulling Docker image
 
 ```bash
-sudo docker pull nanocurrency/nano
+docker pull nanocurrency/nano
 ```
 
 ### Running
 
 ```bash
-sudo docker run -d -p 7075:7075/udp -p 7075:7075 -p [::1]:7076:7076 -v ~:/root --restart=unless-stopped nanocurrency/nano
+docker run -d -p 7075:7075/udp -p 7075:7075 -p [::1]:7076:7076 -v ~:/root --restart=unless-stopped nanocurrency/nano
 ```
 
 This command:
@@ -38,18 +38,18 @@ If you get `create ~: volume name is too short, names should be at least two alp
 
 ### Setting up a wallet and adding accounts
 
-You'll need the container ID for the following commands. You can get it with `sudo docker ps` e.g. `d9416b274092`. Replace `<CONTAINERID>` with that ID.
+You'll need the container ID for the following commands. You can get it with `docker ps` e.g. `d9416b274092`. Replace `<CONTAINERID>` with that ID.
 
 First create a new wallet:
 
 ```bash
-sudo docker exec <CONTAINERID> /usr/bin/nano_node --wallet_create
+docker exec <CONTAINERID> /usr/bin/nano_node --wallet_create
 ```
 
 You should get a wallet ID which you need in the next step.
 
 ```bash
-sudo docker exec <CONTAINERID> /usr/bin/nano_node --account_create --wallet=<WALLETID>
+docker exec <CONTAINERID> /usr/bin/nano_node --account_create --wallet=<WALLETID>
 ```
 
 You get a new Nano address starting with xrb_1234… back.
@@ -57,7 +57,7 @@ You get a new Nano address starting with xrb_1234… back.
 To get your seed execute:
 
 ```bash
-sudo docker exec <CONTAINERID> /usr/bin/nano_node --wallet_decrypt_unsafe --wallet=<WALLETID>
+docker exec <CONTAINERID> /usr/bin/nano_node --wallet_decrypt_unsafe --wallet=<WALLETID>
 ```
 
 More information about the wallet backup is available here: [Wallet Backups](https://github.com/nanocurrency/nano-node/wiki/Wallet-Backups)
@@ -89,13 +89,13 @@ To update your container you need to rebuild it.
 First stop your old container:
 
 ```bash
-sudo docker stop <CONTAINERID>
+docker stop <CONTAINERID>
 ```
 
 Then remove it:
 
 ```bash
-sudo docker rm <CONTAINERID>
+docker rm <CONTAINERID>
 ```
 
 Then pull the new image and run the image just like you did at first start.
@@ -110,7 +110,7 @@ Once set up, using bashrc to create an alias can save you time.
 
 For example (when `nanonode` is the name your docker container):
 
-`sudo docker exec nanonode /usr/bin/nano_node --diagnostics`
+`docker exec nanonode /usr/bin/nano_node --diagnostics`
 
 Can be shortened to:
 
@@ -118,4 +118,4 @@ Can be shortened to:
 
 By editing ~/.bashrc to add the alias:
 
-`alias nano-node='sudo docker exec nanonode /usr/bin/nano_node'`
+`alias nano-node='docker exec nanonode /usr/bin/nano_node'`
