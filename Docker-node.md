@@ -8,14 +8,26 @@ https://docs.docker.com/engine/installation
 
 ### Pulling Docker image
 
+#### Live Network
 ```bash
 docker pull nanocurrency/nano
 ```
 
+#### Beta Network
+```bash
+docker pull nanocurrency/nano-beta
+```
+
 ### Running
 
+#### Live Network
 ```bash
 docker run -d -p 7075:7075/udp -p 7075:7075 -p [::1]:7076:7076 -v ~:/root --restart=unless-stopped nanocurrency/nano
+```
+
+#### Beta Network
+```bash
+docker run -d -p 54000:54000/udp -p 54000:54000 -p [::1]:55000:55000 -v ~:/root --restart=unless-stopped nanocurrency/nano-beta
 ```
 
 This command:
@@ -26,7 +38,7 @@ This command:
 * Maps the RPC control port to the local adapter only `-p [::1]:7076:7076`
 * Maps the host's home directory to the guest /root directory `~:/root`
 * Restarts the container if it crashes `--restart=unless-stopped`
-* Specifies the container to execute `nanocurrency/nano`
+* Specifies the container to execute (`nanocurrency/nano` for the Live network `nanocurrency/nano-beta` for the Beta network)
 
 This will put the data in a permanent location in your hosts's home directory, outside the docker container.
 
