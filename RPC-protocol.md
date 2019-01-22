@@ -2491,6 +2491,9 @@ Response:
   "wallet" : "000D1BAEC8EC208142C99059B393051BAC8380F9B5A2E6B2489A277D81789F3F"
 }
 ```
+### Optional "seed"  
+_version 18.0+_   
+Seed value (uint256_t, 256 bit, 64 hexadecimal digits). Changes seed for a new wallet to **seed** & returning last restored account from given seed   
 
 ## Wallet destroy  
 _enable_control required_  
