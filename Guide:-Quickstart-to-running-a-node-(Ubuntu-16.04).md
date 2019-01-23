@@ -78,17 +78,17 @@ Be sure to remove the comments (the parts starting at #) as they may cause probl
 
 ### Start the service
 ````
-sudo service rai_node start
+sudo service nano_node start
 ````
 
 ### Enable the node to run on boot
 ````
-sudo systemctl enable rai_node
+sudo systemctl enable nano_node
 ````
 
-### Create a symlink to rai_node to easily access later
+### Create a symlink to nano_node to easily access later
 ````
-ln -s ~/rai-11.2.0-Linux/bin/rai_node /usr/local/sbin/rai_node
+ln -s ~/nano-node-11.2.0-Linux/bin/nano_node /usr/local/sbin/nano_node
 ````
 
 ### Voila!
@@ -96,6 +96,6 @@ You should now have a brand new node up and running, and the blocks syncing.
 
 ### Check Status
 ````
-rai_node --debug_block_count
+nano_node --debug_block_count
 ````
 This will show you how far along the node is to syncing the blocks. You can compare this to the current block count at [https://www.nanode.co/blocks](https://www.nanode.co/blocks) to see how far along the syncing process your are

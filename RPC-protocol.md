@@ -644,7 +644,7 @@ Response:
 }
 ```
 
-Note: The `Balance` is a uint128. However, it will be a hex-encoded (like `0000000C9F2C9CD04674EDEA40000000` for [1 Mxrb](https://github.com/nanocurrency/raiblocks/wiki/Distribution,-Mining-and-Units)) when the block is a *Send Block*. If the block is a *State-Block*, the same `Balance` will be a numeric-string (like `1000000000000000000000000000000`).
+Note: The `Balance` is a uint128. However, it will be a hex-encoded (like `0000000C9F2C9CD04674EDEA40000000` for [1 Mxrb](https://github.com/nanocurrency/nano-node/wiki/Distribution,-Mining-and-Units)) when the block is a *Send Block*. If the block is a *State-Block*, the same `Balance` will be a numeric-string (like `1000000000000000000000000000000`).
 
 ## Retrieve multiple blocks  
 Retrieves a json representations of **blocks**  
@@ -1520,7 +1520,7 @@ Parameters for **send block**:
 * amount: The amount being sent (must be less than or equal to balance), formatted in 'raw' units using a decimal integer.
 * previous: The block hash of the previous block on this account's block chain.
 
-**Warning:** It is **critical** that `balance` is the balance of the account at the `previous` block. If this is not the case, then the amount sent will be different than the `amount` parameter. This is because send blocks contain the balance after the send, so rai_node uses `balance - amount`. If balance is 1 Nano less than it should be, then 1 Nano more will be sent than should be.
+**Warning:** It is **critical** that `balance` is the balance of the account at the `previous` block. If this is not the case, then the amount sent will be different than the `amount` parameter. This is because send blocks contain the balance after the send, so nano_node uses `balance - amount`. If balance is 1 Nano less than it should be, then 1 Nano more will be sent than should be.
 
 Response sample for **send block**:  
 ```

@@ -11,29 +11,29 @@ If you need to reload this seed into your wallet in the future, you can do so th
 If you run a docker container, you can backup the seed via the command line.  First list the wallets attached to this node with the command:  
 
 ```bash
-sudo docker run -it -v ~:/root nanocurrency/nano /usr/bin/rai_node --wallet_list
+sudo docker run -it -v ~:/root nanocurrency/nano /usr/bin/nano_node --wallet_list
 ```
 
 Then you can list the wallet seed and adhoc private keys with the command:  
 ```bash
-sudo docker run -it -v ~:/root nanocurrency/nano /usr/bin/rai_node --wallet_decrypt_unsafe --wallet={{wallet}} --password={{password}}
+sudo docker run -it -v ~:/root nanocurrency/nano /usr/bin/nano_node --wallet_decrypt_unsafe --wallet={{wallet}} --password={{password}}
 ```  
 # Old ad-hoc wallets:
-Wallet backups are created in RaiBlocks/backups written on 5-minute intervals.
+Wallet backups are created in Nano/backups written on 5-minute intervals.
 ## Backup Location:  
 ### Windows: 
 ```bash
-C:\Users\<user>\AppData\Local\RaiBlocks\backup
+C:\Users\<user>\AppData\Local\Nano\backup
 ```  
 
 ### OSX: 
 ```bash
-/Users/<user>/Library/RaiBlocks/backup
+/Users/<user>/Library/Nano/backup
 ```
 
 ### Linux: 
 ```bash
-~/RaiBlocks/backup  
+~/Nano/backup  
 ```
 The default password is empty.  At the top of your wallet, it will tell you if your wallet has an empty password.  It can be changed in Settings -> Change Password.  If you change your password the next backup interval will contain the newly encrypted wallet.
 
@@ -44,17 +44,17 @@ From a docker node you can do:
 Pick or create a wallet to import the file in to.  
 
 ```bash
-sudo docker run -it -v ~:/root nanocurrency/nano /usr/bin/rai_node --wallet_list
+sudo docker run -it -v ~:/root nanocurrency/nano /usr/bin/nano_node --wallet_list
 ```  
-Copy the backup file into the RaiBlocks directory in your home directory.  
+Copy the backup file into the Nano directory in your home directory.  
 
 ```bash
-sudo docker run -it -v ~:/root nanocurrency/nano /usr/bin/rai_node --wallet_import --file=/root/RaiBlocks/{{backup.json}} --wallet={{destination wallet}} --password={{password}}
+sudo docker run -it -v ~:/root nanocurrency/nano /usr/bin/nano_node --wallet_import --file=/root/Nano/{{backup.json}} --wallet={{destination wallet}} --password={{password}}
 ```
 or
 ```bash
-sudo docker exec {{docker instance id}} /usr/bin/rai_node --wallet_list
+sudo docker exec {{docker instance id}} /usr/bin/nano_node --wallet_list
 ```
 ```bash
-sudo docker exec {{docker instance id}} /usr/bin/rai_node --wallet_import --file=/root/RaiBlocks/{backup.json} --wallet={{destination wallet}} --password={{password}}
+sudo docker exec {{docker instance id}} /usr/bin/nano_node --wallet_import --file=/root/Nano/{backup.json} --wallet={{destination wallet}} --password={{password}}
 ```
