@@ -1,3 +1,7 @@
+# Notes
+* This documentation is intended only for developers of the Nano Node software, and will not result in a supported configuration.  End-users are advised to use releases.
+* Using docker has been recommended as a faster method of installation: https://github.com/nanocurrency/nano-node/wiki/Docker-node
+
 # About the code base
 
 Nano is written in C++14 and supports Linux, macOS and Windows.

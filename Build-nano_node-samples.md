@@ -1,3 +1,7 @@
+# Notes
+* This documentation is intended only for developers of the Nano Node software, and will not result in a supported configuration.  End-users are advised to use releases.
+* Using docker has been recommended as a faster method of installation: https://github.com/nanocurrency/nano-node/wiki/Docker-node
+
 **[Running node as a service](https://github.com/nanocurrency/nano-node/wiki/Running-nano_node-as-a-service)**
     
 **To manage node, use [RPC commands](https://github.com/nanocurrency/nano-node/wiki/RPC-protocol) or [CLI](https://github.com/nanocurrency/nano-node/wiki/Command-line-interface)**   
