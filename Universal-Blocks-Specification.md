@@ -90,7 +90,7 @@ Depending on transaction intent, the "link" field is multipurpose for "block_cre
 
 In the completed, signed transaction json, the "link" field is *always* hexidecimal.
 
-## nano_node RPC Calls
+## rai_node RPC Calls
 Since this is largely a backend change; most RPC commands will remain unchanged. One notable difference, however, is the "block_create" command for off-line signing.
 
 If you would like to follow along; the values used in these examples are:
@@ -249,7 +249,7 @@ If you choose to implement your own signing; the order of data (in bytes) to has
 The digital signing algorithm (which internally applies another Blake2b hashing) is applied on the resulting digest. Make sure that your private key uses the correct partnering public key while signing; signing with an incorrect public key may leak information about your private key.
 
 ## Deployment
-State Blocks began deployment in v11 of the nano_node software. The update procedure was conducted via two canary blocks:
+State Blocks began deployment in v11 of the rai_node software. The update procedure was conducted via two canary blocks:
 
 | Hash | Function |
 | ---- | ---------|

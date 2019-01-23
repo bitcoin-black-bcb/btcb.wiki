@@ -18,10 +18,10 @@
 
 ### Build nano_wallet
 
-    git clone --recursive https://github.com/nanocurrency/nano-node.git nano_build   
-    cd nano_build
+    git clone --recursive https://github.com/nanocurrency/nano-node.git rai_build   
+    cd rai_build
     git submodule update --init --recursive
-    cmake -G "Unix Makefiles" -DNANO_GUI=ON -DBOOST_ROOT=../[boost]/
+    cmake -G "Unix Makefiles" -DRAIBLOCKS_GUI=ON -DBOOST_ROOT=../[boost]/
     make nano_wallet
     cp nano_wallet ../nano_wallet && cd .. 
 
@@ -47,9 +47,9 @@ If you don't want to run this each time you can setup an alias to do this for yo
 
 * **Error starting nano exception while running wallet: No such node (Wallet)**
 
-If you get this error, it might be related to pre-existing configuration file issues on your system. You can try the following to generate a fresh configuration (your existing/older configuration will be under ~/Nano.old). **Please be careful with the following if you already run a wallet, as these details will be forgotten by the nano_wallet due to starting with a fresh configuration:**
+If you get this error, it might be related to pre-existing configuration file issues on your system. You can try the following to generate a fresh configuration (your existing/older configuration will be under ~/RaiBlocks.old). **Please be careful with the following if you already run a wallet, as these details will be forgotten by the nano_wallet due to starting with a fresh configuration:**
 
-    mv ~/Nano{,.old}
+    mv ~/RaiBlocks{,.old}
     nano_wallet
 
 * **Wallet crashes with an `Aborted (core dumped)` error**

@@ -122,7 +122,7 @@ Once set up, using bashrc to create an alias can save you time.
 
 For example (when `nanonode` is the name your docker container):
 
-`docker exec nanonode /usr/bin/nano_node --diagnostics`
+`docker exec nanonode /usr/bin/rai_node --diagnostics`
 
 Can be shortened to:
 

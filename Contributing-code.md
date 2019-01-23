@@ -15,9 +15,9 @@ Make sure you have the correct [Boost version](https://github.com/nanocurrency/n
 
 ### Qt Wallet
 
-To build the GUI, set the NANO_GUI flag in cmake, The desktop wallet uses Qt5, but without the MOC compiler. Hence, you cannot use the signals and slots mechanism.
+To build the GUI, set the RAIBLOCKS_GUI flag in cmake, The desktop wallet uses Qt5, but without the MOC compiler. Hence, you cannot use the signals and slots mechanism.
 
-The majority of the Qt wallet code resides in the `qt` subproject, while the QApplication startup code resides in `nano_wallet`
+The majority of the Qt wallet code resides in the `qt` subproject, while the QApplication startup code resides in `rai_wallet`
 
 ### Using CMake
 CMake is used to generate build files and project files for various IDE's.
@@ -34,13 +34,13 @@ If you add new functionality, please consider adding a test to avoid regressions
 
 The easiest way to get started writing your first test is to base it off one of the existing tests. You'll find these in the `core_test` directory.
 
-Make sure the NANO_TEST cache variable in cmake is set. You should also switch the ACTIVE_NETWORK variable to nano_test_network. 
+Make sure the RAIBLOCKS_TEST cache variable in cmake is set. You should also switch the ACTIVE_NETWORK variable to rai_test_network. 
 
 ### Run tests before creating a pull request
 
 Please run the tests before submitting a PR. Go to the build directory and run the core_test binary.
 
-If you get a lot of failures, such as "frontier_req.begin" failing, make sure ACTIVE_NETWORK is set to `nano_test_network`
+If you get a lot of failures, such as "frontier_req.begin" failing, make sure ACTIVE_NETWORK is set to `rai_test_network`
 
 # GitHub and working with the team
 

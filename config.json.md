@@ -80,15 +80,15 @@
 
 ###  Windows
 ```bash
-C:\Users\<user>\AppData\Local\Nano\
+C:\Users\<user>\AppData\Local\RaiBlocks\
 ```  
 ###  OSX
 ```bash
-/Users/<user>/Library/Nano/
+/Users/<user>/Library/RaiBlocks/
 ```
 ### Linux
 ```bash
-/home/<user>/Nano/
+/home/<user>/RaiBlocks/
 ```
 
 ## Configuration Options
