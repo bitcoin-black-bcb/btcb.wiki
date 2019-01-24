@@ -930,6 +930,12 @@ Response:
   ]  
 }
 ```
+### Optional "offset"  
+_version 18.0+_   
+Number, 0 by default. Return the account chain block hashes **offset** by the specified number of blocks    
+### Optional "reverse"  
+_version 18.0+_   
+Boolean, false by default. Returns a list of block hashes in the account chain ending at **block** up to **count** (equal to [successors](#successors))    
 
 ## Confirmation active  
 _version 16.0+_   
@@ -2119,6 +2125,12 @@ Response:
   ]  
 }
 ```
+### Optional "offset"  
+_version 18.0+_   
+Number, 0 by default. Return the account chain block hashes **offset** by the specified number of blocks    
+### Optional "reverse"  
+_version 18.0+_   
+Boolean, false by default. Returns a consecutive list of block hashes in the account chain starting at **block** up to **count** (equal to [chain](#chain))    
 
 ## Retrieve node versions 
 Returns version information for RPC, Store, Protocol (network) & Node (Major & Minor version)  
