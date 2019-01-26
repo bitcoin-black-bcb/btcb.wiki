@@ -2153,15 +2153,26 @@ Response:
 ```
 
 ## Retrieve online peers  
-Returns a list of pairs of peer IPv6:port and its node network version    
+Returns a list of peers IPv6:port with its node network version and node ID    
 Request:  
 ```
 {  
   "action": "peers" 
 }
 ```  
-_version 8.0+_   
+_version 18.0+_   
 Response:  
+```
+{
+    "peers": {  
+        "[::ffff:172.17.0.1]:32841": {  
+           "version": "3",  
+           "node_id": "xrb_1y7j5rdqhg99uyab1145gu3yur1ax35a3b6qr417yt8cd6n86uiw3d4whty3"  
+        }  
+    }  
+}
+```   
+Response for versions 8.0—17.1:  
 ```
 {
     "peers": {  
@@ -2177,6 +2188,9 @@ Response before 8.0+:
     ]  
 }
 ```   
+### Optional "deprecated"  
+_version 18.0+_   
+Boolean, false by default. Returns response from version 8.0—17.1
 
 ## Pending  
 Returns a list of block hashes which have not yet been received by this account.  
