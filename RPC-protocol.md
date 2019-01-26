@@ -2166,7 +2166,7 @@ Response:
 {
     "peers": {  
         "[::ffff:172.17.0.1]:32841": {  
-           "version": "3",  
+           "protocol_version": "15",  
            "node_id": "xrb_1y7j5rdqhg99uyab1145gu3yur1ax35a3b6qr417yt8cd6n86uiw3d4whty3"  
         }  
     }  
