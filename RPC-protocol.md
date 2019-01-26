@@ -72,6 +72,7 @@ The RPC protocol accepts JSON HTTP POST requests. The following are RPC commands
     * [Stop node](#stop-node)
     * [Node ID](#node-id)
     * [Delete node ID](#delete-node-id)
+    * [Uptime](#uptime)
 * Payments
     * [Payment begin](#payment-begin)
     * [Payment end](#payment-end)
@@ -2370,6 +2371,23 @@ Response:
     ]   
 }
 ```   
+
+## Uptime   
+_version 18.0+_   
+Returnt node uptime in seconds  
+Request:  
+```
+{  
+  "action": "uptime"  
+}
+```  
+Response:  
+```
+{  
+    "seconds": "6000"
+}
+```   
+
 
 ## Wallet add key  
 _enable_control required_  
