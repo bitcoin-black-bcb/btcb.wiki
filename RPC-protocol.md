@@ -31,6 +31,7 @@ The RPC protocol accepts JSON HTTP POST requests. The following are RPC commands
     * [Retrieve block](#retrieve-block)
     * [Retrieve multiple blocks with additional info](#retrieve-multiple-blocks-with-additional-info)
     * [Retrieve multiple blocks](#retrieve-multiple-blocks)
+    * [Sign block](#sign-block)
 * Bootstrap
     * [Bootstrap](#bootstrap)
     * [Lazy bootstrap](#lazy-bootstrap)
@@ -2003,6 +2004,80 @@ Request:
   "destination": "xrb_3e3j5tkog48pnny9dmfzj1r16pg8t1e76dz5tmac6iq689wyjfpi00000000",
   "amount": "1000000",   
   "work": "2bf29ef00786a6bc"   
+}
+```  
+
+## Sign block
+_version 18.0+_  
+Signing provided **block** with private **key** or key of **account** from **wallet**
+Request 1:
+```
+{
+  "action": "sign",  
+  "key": "1D3759BB2CA187A66875D3B8497624159A576FD315E07F702B99B92BC59FC14A",  
+  "block": "{   
+    \"type\": \"state\",   
+    \"account\": \"xrb_1qato4k7z3spc8gq1zyd8xeqfbzsoxwo36a45ozbrxcatut7up8ohyardu1z\",   
+    \"previous\": \"6CDDA48608C7843A0AC1122BDD46D9E20E21190986B19EAC23E7F33F2E6A6766\",   
+    \"representative\": \"xrb_3pczxuorp48td8645bs3m6c3xotxd3idskrenmi65rbrga5zmkemzhwkaznh\",   
+    \"balance\": \"40200000001000000000000000000000000\",   
+    \"link\": \"87434F8041869A01C8F6F263B87972D7BA443A72E0A97D7A3FD0CCC2358FD6F9\",   
+    \"link_as_account\": \"xrb_33t5by1653nt196hfwm5q3wq7oxtaix97r7bhox5zn8eratrzoqsny49ftsd\",   
+    \"signature\": \"A5DB164F6B81648F914E49CAB533900C389FAAD64FBB24F6902F9261312B29F730D07E9BCCD21D918301419B4E05B181637CF8419ED4DCBF8EF2539EB2467F07\",   
+    \"work\": \"000bc55b014e807d\"   
+  }"   
+}
+```
+Request 2:
+```
+{
+  "action": "sign",  
+  "wallet": "000D1BAEC8EC208142C99059B393051BAC8380F9B5A2E6B2489A277D81789F3F",  
+  "account": "xrb_18ky5chy5ws89oi46ki4zjy6x5ezpmj98zg6icwke9bmuy99nosieyqf8c1h",  
+  "block": "{   
+    \"type\": \"state\",   
+    \"account\": \"xrb_1qato4k7z3spc8gq1zyd8xeqfbzsoxwo36a45ozbrxcatut7up8ohyardu1z\",   
+    \"previous\": \"6CDDA48608C7843A0AC1122BDD46D9E20E21190986B19EAC23E7F33F2E6A6766\",   
+    \"representative\": \"xrb_3pczxuorp48td8645bs3m6c3xotxd3idskrenmi65rbrga5zmkemzhwkaznh\",   
+    \"balance\": \"40200000001000000000000000000000000\",   
+    \"link\": \"87434F8041869A01C8F6F263B87972D7BA443A72E0A97D7A3FD0CCC2358FD6F9\",   
+    \"link_as_account\": \"xrb_33t5by1653nt196hfwm5q3wq7oxtaix97r7bhox5zn8eratrzoqsny49ftsd\",   
+    \"signature\": \"A5DB164F6B81648F914E49CAB533900C389FAAD64FBB24F6902F9261312B29F730D07E9BCCD21D918301419B4E05B181637CF8419ED4DCBF8EF2539EB2467F07\",   
+    \"work\": \"000bc55b014e807d\"   
+  }"   
+}
+```
+Response:  
+```
+{  
+  "signature": "2A71F3877033F5966735F260E906BFCB7FA82CDD543BCD1224F180F85A96FC26CB3F0E4180E662332A0DFE4EE6A0F798A71C401011E635604E532383EC08C70D",  
+  "block": "{   
+    \"type\": \"state\",   
+    \"account\": \"xrb_1qato4k7z3spc8gq1zyd8xeqfbzsoxwo36a45ozbrxcatut7up8ohyardu1z\",   
+    \"previous\": \"6CDDA48608C7843A0AC1122BDD46D9E20E21190986B19EAC23E7F33F2E6A6766\",   
+    \"representative\": \"xrb_3pczxuorp48td8645bs3m6c3xotxd3idskrenmi65rbrga5zmkemzhwkaznh\",   
+    \"balance\": \"40200000001000000000000000000000000\",   
+    \"link\": \"87434F8041869A01C8F6F263B87972D7BA443A72E0A97D7A3FD0CCC2358FD6F9\",   
+    \"link_as_account\": \"xrb_33t5by1653nt196hfwm5q3wq7oxtaix97r7bhox5zn8eratrzoqsny49ftsd\",   
+    \"signature\": \"2A71F3877033F5966735F260E906BFCB7FA82CDD543BCD1224F180F85A96FC26CB3F0E4180E662332A0DFE4EE6A0F798A71C401011E635604E532383EC08C70D\",   
+    \"work\": \"000bc55b014e807d\"   
+  }"   
+}
+```  
+
+### Sign block hash
+_Requires config.json modification. Set "enable_sign_hash" to "true"_  
+Request:
+```
+{
+  "action": "sign",  
+  "hash": "E2FB233EF4554077A7BF1AA85851D5BF0B36965D2B0FB504B2BC778AB89917D3"  
+}
+```  
+Response:  
+```
+{  
+  "signature": "2A71F3877033F5966735F260E906BFCB7FA82CDD543BCD1224F180F85A96FC26CB3F0E4180E662332A0DFE4EE6A0F798A71C401011E635604E532383EC08C70D"   
 }
 ```  
 
