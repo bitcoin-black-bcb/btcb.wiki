@@ -127,6 +127,7 @@ Important and unread
     * [Wallet destroy](#wallet-destroy)
     * [Wallet export](#wallet-export)
     * [Wallet frontiers](#wallet-frontiers)
+    * [Wallet history](#wallet-history)
     * [Wallet ledger](#wallet-ledger)
     * [Wallet lock](#wallet-lock)
     * [Wallet locked check](#wallet-locked-check)
@@ -2611,6 +2612,42 @@ Response:
   "deterministic_index": "2"   
 }
 ```
+
+## Wallet history  
+_version 18.0+_   
+Reports send/receive information for accounts in wallet. Change blocks are skipped, open blocks will appear as receive. Response will start with most recent blocks according to local ledger.
+Request:  
+```
+{  
+  "action": "wallet_history",  
+  "wallet": "000D1BAEC8EC208142C99059B393051BAC8380F9B5A2E6B2489A277D81789F3F"  
+}
+```  
+Response:  
+```
+{  
+  "history":   
+  [  
+    {  
+      "type": "send",   
+      "account": "xrb_1qato4k7z3spc8gq1zyd8xeqfbzsoxwo36a45ozbrxcatut7up8ohyardu1z",   
+      "amount": "30000000000000000000000000000000000",   
+      "block_account": "xrb_1ipx847tk8o46pwxt5qjdbncjqcbwcc1rrmqnkztrfjy5k7z4imsrata9est"
+      "hash": "87434F8041869A01C8F6F263B87972D7BA443A72E0A97D7A3FD0CCC2358FD6F9"   
+      "local_timestamp": "1527698508"   
+    },  
+      "type": "send",   
+      "account": "xrb_38ztgpejb7yrm7rr586nenkn597s3a1sqiy3m3uyqjicht7kzuhnihdk6zpz",   
+      "amount": "40000000000000000000000000000000000",   
+      "block_account": "xrb_1ipx847tk8o46pwxt5qjdbncjqcbwcc1rrmqnkztrfjy5k7z4imsrata9est"
+      "hash": "CE898C131AAEE25E05362F247760F8A3ACF34A9796A5AE0D9204E86B0637965E"   
+      "local_timestamp": "1527698492"   
+    }
+  ]  
+}
+```
+### Optional "modified_since"  
+UNIX timestamp (number), 0 by default. Return only accounts modified in local database after specific timestamp   
 
 ## Wallet ledger
 _enable_control required, version 11.0+_   
