@@ -112,6 +112,7 @@ Important and unread
     * [Send](#send)
 * Statistics
     * [Statistics query](#statistics)
+    * [Clear stats](#clear-statistics)
 * Unchecked blocks
     * [Clear unchecked blocks](#clear-unchecked-blocks)
     * [Retrieve unchecked block](#retrieve-unchecked-block)
@@ -2118,6 +2119,8 @@ Counters response:
 }
 ```
 
+_version 18.0+ also returns "stat_duration_seconds", the number of seconds since startup or the last "stats_clear" call_
+
 Request samples:
 ```
 {
@@ -2148,6 +2151,23 @@ Samples response:
         }
         ...
      ]
+}
+```
+
+## Clear statistics
+_version 18.0+_
+Clears all collected statistics. The "stat_duration_seconds" value in the "stats" action is also reset.
+
+Request:
+```
+{
+  "action": "stats_clear"
+}
+```  
+Response: 
+```
+{  
+  "success": ""  
 }
 ```
 
