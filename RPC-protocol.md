@@ -423,7 +423,7 @@ Response:
 ```
 ### Optional "work"  
 _version 9.0+_  
-Work value (64 bit, 16 hexadecimal digits). Uses **work** value for block from external source  
+Work value (16 hexadecimal digits string, 64 bit). Uses **work** value for block from external source  
 
 ## Account weight  
 Returns the voting weight for **account**  
@@ -1567,7 +1567,7 @@ Response sample for **change block**:
 }
 ```  
 ### Optional "work"  
-Work value (64 bit, 16 hexadecimal digits). Uses **work** value for block from external source  
+Work value (16 hexadecimal digits string, 64 bit). Uses **work** value for block from external source  
 
 ## Node ID
 _enable_control required, version 17.0+    
@@ -1720,7 +1720,7 @@ Response:
 ```
 ### Optional "work"  
 _version 9.0+_  
-Work value (64 bit, 16 hexadecimal digits). Uses **work** value for block from external source  
+Work value (16 hexadecimal digits string, 64 bit). Uses **work** value for block from external source  
 
 ## Receive minimum  
 _enable_control required, version 8.0+_   
@@ -1995,7 +1995,7 @@ In the future, the response may also indicate if the block is new. However, that
 
 ### Optional "work"  
 _version 9.0+_  
-Work value (64 bit, 16 hexadecimal digits). Uses **work** value for block from external source  
+Work value (16 hexadecimal digits string, 64 bit). Uses **work** value for block from external source  
 Request:  
 ```
 {  
@@ -2633,7 +2633,7 @@ Response:
 ```
 ### Optional "seed"  
 _version 18.0+_   
-Seed value (uint256_t, 256 bit, 64 hexadecimal digits). Changes seed for a new wallet to **seed** & returning last restored account from given seed   
+Seed value (64 hexadecimal digits string, 256 bit). Changes seed for a new wallet to **seed** & returning last restored account from given seed   
 
 ## Wallet destroy  
 _enable_control required_  
