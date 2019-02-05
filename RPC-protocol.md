@@ -1698,7 +1698,9 @@ Response:
 ### Optional "force"  
 _version 13.1+_  
 Boolean, false by default. Manually forcing fork resolution if processed block is not accepted as fork
-
+### Optional "subtype"  
+_version 18.0+_  
+String, empty by default. Additional check for state blocks subtype (send/receive/open/change/epoch). I.e. prevent accidental sending to incorrect accounts instead of receiving pending blocks   
 
 ## Receive  
 _enable_control required_  
