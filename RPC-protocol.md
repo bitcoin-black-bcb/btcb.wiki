@@ -1802,6 +1802,10 @@ Response:
   }  
 }
 ```
+### Optional "weight"  
+_version 17.0+_   
+Boolean, false by default. Returns voting weight for each representative.
+
 
 ## Wallet representative  
 Returns the default representative for **wallet**  
