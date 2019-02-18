@@ -23,6 +23,9 @@ Display the number of block
 ### --debug_bootstrap_generate
 Generate bootstrap sequence of blocks
 
+### --debug_dump_online_weight (V18+)
+List online weights table and current online_weights value
+
 ### --debug_dump_representatives
 List representatives and weights
 
