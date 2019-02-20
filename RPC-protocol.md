@@ -2139,7 +2139,7 @@ Counters response:
 }
 ```
 
-_version 18.0+ also returns "stat_duration_seconds", the number of seconds since startup or the last "stats_clear" call_
+_version 18.0+ also returns "stat_duration_seconds": the number of seconds since startup or since the last "stats_clear" call_
 
 Request samples:
 ```
