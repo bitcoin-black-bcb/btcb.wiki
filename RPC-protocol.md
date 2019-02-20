@@ -247,8 +247,19 @@ Response:
   "account" : "xrb_3e3j5tkog48pnny9dmfzj1r16pg8t1e76dz5tmac6iq689wyjfpi00000000"  
 }
 ```
+### Optional "index"  
+_version 18.0+_  
+`0` by default. Indicates which index to create account for  
+Request:  
+```
+{  
+  "action": "account_create",  
+  "wallet": "000D1BAEC8EC208142C99059B393051BAC8380F9B5A2E6B2489A277D81789F3F",  
+  "index": "1"
+}
+```
 
-### Optional disabling work generation  
+### Optional "work"  
 _version 9.0+_  
 Boolean, false by default. Disables work generation after creating account  
 Request:  
