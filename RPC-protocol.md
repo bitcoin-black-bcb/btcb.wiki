@@ -1419,7 +1419,7 @@ _version 11.0+_
 UNIX timestamp (number), 0 by default. Return only accounts modified in local database after specific timestamp   
 
 ### Optional "sorting"  
-Boolean, false by default. Additional sorting accounts in descending order
+Boolean, false by default. Additional sorting accounts in descending order  
 NOTE: The "count" option is ignored if "sorting" is specified
 
 ## Offline signing  (create block)
@@ -1793,7 +1793,7 @@ Number. Returns a list of pairs of representative and its voting weight up to **
    
 ### Optional "sorting"  
 _version 9.0+_   
-Boolean, false by default. Additional sorting representatives in descending order
+Boolean, false by default. Additional sorting representatives in descending order  
 NOTE: The "count" option is ignored if "sorting" is specified  
 
 
