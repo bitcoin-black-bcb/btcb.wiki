@@ -2149,7 +2149,7 @@ Samples response:
      ]
 }
 ```
-_version 18.0+_ 
+_version 18.0+_  
 NOTE: This call is for debug purposes only and is unstable as returned objects may be frequently changed.
 
 Request objects:
