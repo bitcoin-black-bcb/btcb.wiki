@@ -1185,30 +1185,6 @@ Response:
 
 **Deprecated**: please use `account_history` instead. It provides a `head` option which is identical to the history `hash` option.
 
-Request:  
-```
-{  
-  "action": "history",  
-  "hash": "87434F8041869A01C8F6F263B87972D7BA443A72E0A97D7A3FD0CCC2358FD6F9",  
-  "count": "1"
-}
-```  
-Response:  
-```
-{
-    "account": "xrb_1ipx847tk8o46pwxt5qjdbncjqcbwcc1rrmqnkztrfjy5k7z4imsrata9est",   
-    "history": [   
-        {   
-            "type": "send",   
-            "account": "xrb_1qato4k7z3spc8gq1zyd8xeqfbzsoxwo36a45ozbrxcatut7up8ohyardu1z",   
-            "amount": "30000000000000000000000000000000000",   
-            "hash": "87434F8041869A01C8F6F263B87972D7BA443A72E0A97D7A3FD0CCC2358FD6F9"   
-        }   
-    ],   
-    "previous": "CE898C131AAEE25E05362F247760F8A3ACF34A9796A5AE0D9204E86B0637965E"    
-}   
-```
-
 ## Mrai from raw    
 Divide a raw amount down by the Mrai ratio.  
 Request:  
