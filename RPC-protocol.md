@@ -1,5 +1,7 @@
 The RPC protocol accepts JSON HTTP POST requests. The following are RPC commands along with the responses that are expected.
 
+NOTE: A `RemoteDisconnected` error may occur with any RPC calls where the return size is higher than the 1MB HTTP server limit.
+
 ## Overview
 * Accounts
     * [Account balance](#account-balance)
@@ -1419,7 +1421,8 @@ _version 11.0+_
 UNIX timestamp (number), 0 by default. Return only accounts modified in local database after specific timestamp   
 
 ### Optional "sorting"  
-Boolean, false by defaul. Additional sorting accounts in descending order   
+Boolean, false by default. Additional sorting accounts in descending order
+NOTE: The "count" option is ignored if "sorting" is specified
 
 ## Offline signing  (create block)
 _enable_control required, version 9.0+_  
@@ -1788,10 +1791,12 @@ Response:
 ```
 ### Optional "count"  
 _version 9.0+_   
-Number. Returns a list of pairs of representative and its voting weight up to **count**    
+Number. Returns a list of pairs of representative and its voting weight up to **count**
+   
 ### Optional "sorting"  
 _version 9.0+_   
-Boolean, false by default. Additional sorting represetntatives in descending order     
+Boolean, false by default. Additional sorting representatives in descending order
+NOTE: The "count" option is ignored if "sorting" is specified  
 
 
 ## Representatives online  
