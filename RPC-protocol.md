@@ -2504,7 +2504,7 @@ Response:
 
 ## Uptime   
 _version 18.0+_   
-Returnt node uptime in seconds  
+Return node uptime in seconds  
 Request:  
 ```
 {  
