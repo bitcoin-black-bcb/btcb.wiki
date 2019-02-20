@@ -1,7 +1,5 @@
 The RPC protocol accepts JSON HTTP POST requests. The following are RPC commands along with the responses that are expected.
 
-NOTE: A `RemoteDisconnected` error may occur with any RPC calls where the return size is higher than the 1MB HTTP server limit.
-
 ## Overview
 * Accounts
     * [Account balance](#account-balance)
