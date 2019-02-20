@@ -35,7 +35,7 @@
         "work_peers": "", // Delegate a node your hash work, you need to get RPC access to that node
         "preconfigured_peers": [ // List of defaults peers to connect on boot
             "rai.raiblocks.net",
-            "138.201.94.249"
+            "::ffff:138.201.94.249"
         ],
         "preconfigured_representatives": [ // List of defaults representatives, which you delegate voting weight, of your wallet
             "xrb_3arg3asgtigae3xckabaaewkx3bzsh7nwz7jkmjos79ihyaxwphhm6qgjps4",
