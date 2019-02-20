@@ -2149,6 +2149,44 @@ Samples response:
      ]
 }
 ```
+_version 18.0+_ 
+NOTE: This call is for debug purposes only and is unstable as returned objects may be frequently changed.
+
+Request objects:
+
+```
+{
+    "action": "stats",
+    "type": "objects"
+}
+```
+
+Objects response:
+```
+{
+    "node": {
+        "ledger": {
+            "bootstrap_weights": {
+                "count": "125",
+                "size": "7000"
+            }
+        }
+        "peers": {
+            "peers": {
+                "count": "38",
+                "size": "7296"
+            },
+            "attempts": {
+                "count": "95",
+                "size": "3800"
+            },
+        },
+        .
+        .
+        ...
+    }
+}
+```
 
 ## Clear statistics
 _version 18.0+_
