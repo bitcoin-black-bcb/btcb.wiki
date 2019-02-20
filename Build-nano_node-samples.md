@@ -82,7 +82,7 @@ make nano_node
 cp nano_node .. && cd .. && ./nano_node --diagnostics
 ```
 
-# Ubuntu 16.04 on Digital Ocean Droplet ($5/Month 1GB Ram, 1 Core, 25Gb SSD)
+# Ubuntu 16.04 on Digital Ocean Droplet
 Sign up at digitalocean.com
 
 Create Droplet
