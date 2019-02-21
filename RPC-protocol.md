@@ -1791,6 +1791,7 @@ Response:
     "xrb_114nk4rwjctu6n6tr6g6ps61g1w3hdpjxfas4xj1tq6i8jyomc5d858xr1xi"  
   ]  
 }
+```
 _versions 11.2–17.1_   
 Returns a list of pairs of online representative accounts that have voted recently and empty strings  
 Response:  
