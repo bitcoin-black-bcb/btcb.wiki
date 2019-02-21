@@ -79,11 +79,7 @@ The RPC protocol accepts JSON HTTP POST requests. The following are RPC commands
     * [Payment end](#payment-end)
     * [Payment init](#payment-init)
     * [Payment wait](#payment-wait)
-* Peers 
-Conversations
-Important and unread
- 
-
+* Peers
     * [Add work peer](#add-work-peer)
     * [Clear work peers](#clear-work-peers)
     * [Retrieve online peers](#retrieve-online-peers)
