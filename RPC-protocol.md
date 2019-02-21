@@ -1774,14 +1774,25 @@ NOTE: The "count" option is ignored if "sorting" is specified
 
 
 ## Representatives online  
-_version 11.2+_   
-Returns a list of pairs of online representative accounts that have voted recently and empty strings  
+_version 18.0+_   
+Returns a list of online representative accounts that have voted recently  
 Request:  
 ```
 {  
   "action": "representatives_online"    
 }
 ```  
+Response:  
+```
+{    
+  "representatives" : [  
+    "xrb_1111111111111111111111111111111111111111111111111117353trpda",  
+    "xrb_1111111111111111111111111111111111111111111111111awsq94gtecn",  
+    "xrb_114nk4rwjctu6n6tr6g6ps61g1w3hdpjxfas4xj1tq6i8jyomc5d858xr1xi"  
+  ]  
+}
+_versions 11.2–17.1_   
+Returns a list of pairs of online representative accounts that have voted recently and empty strings  
 Response:  
 ```
 {    
@@ -1795,7 +1806,16 @@ Response:
 ### Optional "weight"  
 _version 17.0+_   
 Boolean, false by default. Returns voting weight for each representative.
-
+Response:  
+```
+{    
+  "representatives" : {  
+    "xrb_114nk4rwjctu6n6tr6g6ps61g1w3hdpjxfas4xj1tq6i8jyomc5d858xr1xi": {
+            "weight": "150462654614686936429917024683496890"
+        }  
+  }  
+}
+```
 
 ## Wallet representative  
 Returns the default representative for **wallet**  
