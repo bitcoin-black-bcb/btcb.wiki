@@ -64,6 +64,7 @@ The RPC protocol accepts JSON HTTP POST requests. The following are RPC commands
     * [History](#history)
     * [Ledger](#ledger)
     * [Successors](#successors)
+    * [Unopened accounts](#unopened)
 * Network
     * [Available supply](#available-supply)
     * [Keepalive](#keepalive)
@@ -2532,6 +2533,29 @@ Response:
     ]   
 }
 ```   
+
+## Unopened  
+
+_enable_control required, version 19.0+_   
+
+Returns the total pending balance for unopened accounts in the local database, starting at **account** (optional) up to **count** (optional), sorted by account number. _**Notes:**_ By default excludes the burn account.   
+Request:  
+  ```   
+  {   
+    "action": "unopened",   
+    "account": "xrb_1111111111111111111111111111111111111111111111111111hifc8npp",   
+    "count": "1"   
+  }   
+  ```   
+
+Response:   
+  ```   
+  {   
+    "accounts": {   
+      "xrb_1111111111111111111111111111111111111111111111111111hifc8npp": "207034077034226183413773082289554618448"   
+    }   
+  }   
+  ```   
 
 ## Uptime   
 _version 18.0+_   
