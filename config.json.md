@@ -31,7 +31,11 @@
             "version": "(int)", // Logging config version
             "vote": "false", // Track voting activities
             "flush": "true"  // Setting this to false gives better performance, but may lose entries on crashes.
+            "upnp_details": "false", // Determines if upnp discovery details are logged (default off to avoid sharing device info when shipping logs)
+            "timing": "false", // Logs durations of key functions, such as batch verification, etc.
+            "log_ipc": "true" // Logging of IPC related messages
         },
+        "vote_minimum": "1000000000000000000000000000000000",// Prevents voting if delegated weight is under this threshold
         "work_peers": "", // Delegate a node your hash work, you need to get RPC access to that node
         "preconfigured_peers": [ // List of defaults peers to connect on boot
             "rai.raiblocks.net",
@@ -58,6 +62,22 @@
         "bootstrap_connections": "16", // Multi-connection bootstrap. Should be a power of 2.
         "bootstrap_connections_max": "4", // Allowed incoming bootstrap connections count. Lower value save IOPS & bandwidth. 64 recommended for high-end fast nodes, 0 for HDD home users,
         "lmdb_max_dbs": "128" // Maximum open DBs (MAX_DBS https://lmdb.readthedocs.io/en/release/), increase default if more than 100 wallets required
+        "block_processor_batch_max_time": "5000", // Number of milliseconds the block processor works at a time
+        "allow_local_peers": "false", // To allow local host peering
+        "signature_checker_threads": "1", // Number of threads to use for verifying signatures
+        "unchecked_cutoff_time": "14400" // Number of seconds unchecked entry survives before being cleaned
+        "ipc": { // For more details about these options see the IPC section of the wiki: https://github.com/nanocurrency/nano-node/wiki/IPC
+            "tcp": {
+                "enable": "false",
+                "port": "7077",
+                "io_timeout": "15"
+            },
+            "local": {
+                "enable": "false",
+                "path": "\/tmp\/nano",
+                "io_timeout": "15"
+            }
+        },
     },
     "rpc": {
         "address": "::ffff:127.0.0.1", // Allowed IP for RPC connection
