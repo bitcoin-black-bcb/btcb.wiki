@@ -1851,7 +1851,7 @@ Response:
 
 ### Optional "update_existing_accounts"  
 _version 18.0+_   
-Boolean, false by default. Change representative for existing accounts in wallet. May require a lot of time to complete for large wallets  
+Boolean, false by default. Change representative for existing accounts in wallet. May require a lot of time to complete for large wallets due to work generation for change type state blocks  
 
 
 ## Republish  
