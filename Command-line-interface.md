@@ -23,7 +23,7 @@ Display the number of block
 ### --debug_bootstrap_generate
 Generate bootstrap sequence of blocks
 
-### --debug_dump_online_weight (V18+)
+### --debug_dump_online_weight 
 List online weights table and current online_weights value
 
 ### --debug_dump_representatives
@@ -35,11 +35,17 @@ Display the number of accounts
 ### --debug_mass_activity
 Generates fake debug activity
 
+### --debug_profile_bootstrap
+Profile simulated bootstrap process
+
 ### --debug_profile_generate
 Profile work generation
 
 ### --debug_profile_verify
 Profile work verification
+
+### --debug_profile_votes
+Profile vote verification
 
 ### --debug_profile_kdf
 Profile kdf function
