@@ -96,7 +96,7 @@ Dump most recent votes from representatives
 Insert `<key>` in to `<wallet>`
 
 ### --wallet_create --key=`<key>` --password=`<password>`
-Creates a new wallet with optional `<key>` and optional `<password>` and prints the ID
+Creates a new wallet with optional `<key>` (seed) and optional `<password>`, and prints the ID
 
 ### --wallet_change_seed --wallet=`<wallet>` --key=`<key>`
 Changes seed for `<wallet>` to `<key>`
