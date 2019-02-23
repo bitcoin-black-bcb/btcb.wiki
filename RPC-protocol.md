@@ -246,7 +246,7 @@ Response:
 ```
 ### Optional "index"  
 _version 18.0+_  
-`0` by default. Indicates which index to create account for  
+unset by default. Indicates which index to create account for starting with 0
 Request:  
 ```
 {  
