@@ -3,7 +3,7 @@
 * Using docker has been recommended as a faster method of installation: https://github.com/nanocurrency/nano-node/wiki/Docker-node
 
 ## Required source
-* [Boost 1.66](http://www.boost.org/users/history/version_1_66_0.html) extracted to [boost.src] (OR `sh nano-node/util/build_prep/bootstrap_boost.sh -m`)
+* [Boost 1.67](http://www.boost.org/users/history/version_1_67_0.html) extracted to [boost.src] (OR `sh nano-node/util/build_prep/bootstrap_boost.sh -m`)
 * (wallet) [Qt 5.x open source edition](https://www1.qt.io/download-open-source/) extracted to [qt.src]
 * Nano node source in [nano-node.src]
 
@@ -40,7 +40,6 @@
 * NANO_GUI ON (to build GUI wallet)
 * ENABLE_AVX2 ON, _optional_ PERMUTE_WITH_GATHER ON, _optional_ PERMUTE_WITH_SHUFFLES ON (for CPU with AXV2 support, choose fastest method for your CPU with https://github.com/sneves/blake2-avx2/)
 * CRYPTOPP_CUSTOM ON (more conservative building of Crypto++ for wider range of systems)
-* BOOST_CUSTOM ON (use bundled FindBoost.cmake for boost 1.66 on Windows commit 8fd47b20dca0c9fc82c5c4d240432503d6fb11a4+)
 * NANO_SIMD_OPTIMIZATIONS OFF (Enable CPU-specific SIMD optimization: SSE/AVX or NEON, e.g.)
 * NANO_SECURE_RPC ON (to build node with TLS)
 
