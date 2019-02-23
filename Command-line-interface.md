@@ -95,8 +95,8 @@ Dump most recent votes from representatives
 ### --wallet_add_adhoc --wallet=`<wallet>` --key=`<key>`
 Insert `<key>` in to `<wallet>`
 
-### --wallet_create
-Creates a new wallet and prints the ID
+### --wallet_create --key=`<key>` --password=`<password>`
+Creates a new wallet with optional `<key>` and optional `<password>` and prints the ID
 
 ### --wallet_change_seed --wallet=`<wallet>` --key=`<key>`
 Changes seed for `<wallet>` to `<key>`
