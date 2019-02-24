@@ -1608,7 +1608,8 @@ Response:
 }
 ```  
 
-## Payment begin
+## Payment begin   
+**_Deprecated_**  
 Begin a new payment session. Searches wallet for an account that's marked as available and has a 0 balance. If one is found, the account number is returned and is marked as unavailable. If no account is found, a new account is created, placed in the wallet, and returned.  
 Request:  
 ```
@@ -1625,6 +1626,7 @@ Response:
 ```  
 
 ## Payment init  
+**_Deprecated_**  
 Marks all accounts in wallet as available for being used as a payment session.  
 Request:  
 ```
@@ -1641,6 +1643,7 @@ Response:
 ```  
 
 ## Payment end  
+**_Deprecated_**  
 End a payment session.  Marks the account as available for use in a payment session. 
 Request:  
 ```
@@ -1656,6 +1659,7 @@ Response:
 ```   
 
 ## Payment wait  
+**_Deprecated_**  
 Wait for payment of 'amount' to arrive in 'account' or until 'timeout' milliseconds have elapsed.  
 Request:  
 ```
