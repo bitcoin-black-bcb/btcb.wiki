@@ -658,6 +658,10 @@ Response:
 
 Note: The `Balance` is a uint128. However, it will be a hex-encoded (like `0000000C9F2C9CD04674EDEA40000000` for [1 Mxrb](https://github.com/nanocurrency/nano-node/wiki/Distribution,-Mining-and-Units)) when the block is a *Send Block*. If the block is a *State-Block*, the same `Balance` will be a numeric-string (like `1000000000000000000000000000000`).
 
+### Optional "json_block"  
+_version 19.0+_  
+Default "false". If "true", "contents" will contain a JSON subtree instead of a JSON string.
+
 ## Retrieve multiple blocks  
 Retrieves a json representations of **blocks**  
 Request:  
@@ -746,6 +750,10 @@ Response:
   }
 }
 ```
+
+### Optional "json_block"  
+_version 19.0+_  
+Default "false". If "true", "contents" will contain a JSON subtree instead of a JSON string.
 
 ## Block account  
 Returns the account containing block  
@@ -1031,6 +1039,10 @@ Response:
 
 ### Optional "contents"  
 Boolean, true by default. Disable contents for each block   
+
+### Optional "json_block"  
+_version 19.0+_  
+Default "false". If "true", "contents" will contain a JSON subtree instead of a JSON string.
 
 ### Optional "representatives"  
 Boolean, false by default. Returns list of votes representatives & its weights for each block   
@@ -1424,6 +1436,12 @@ Parameters for **state block**:
 * previous: The block hash of the previous block on this account's block chain ("0" for first block).
 
 **Warning:** It is **critical** that `balance` is the balance of the account **after** created block!
+
+### Optional "json_block"  
+_version 19.0+_  
+Default "false". If "true", "contents" will contain a JSON subtree instead of a JSON string.
+
+### Examples
 
 Response sample for **state block**:  
 ```
@@ -2499,6 +2517,9 @@ Response:
   }\n"
 }
 ```
+### Optional "json_block"  
+_version 19.0+_  
+Default "false". If "true", "contents" will contain a JSON subtree instead of a JSON string.
 
 ## Unchecked blocks with database keys   
 _version 8.0+_   
@@ -2533,6 +2554,10 @@ Response:
     ]   
 }
 ```   
+
+### Optional "json_block"
+_version 19.0+_  
+Default "false". If "true", "contents" will contain a JSON subtree instead of a JSON string.
 
 ## Unopened  
 
