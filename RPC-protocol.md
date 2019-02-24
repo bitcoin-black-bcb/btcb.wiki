@@ -2695,7 +2695,9 @@ Request:
 Response:  
 ```
 {  
-  "success" : ""
+  "success" : "",  
+  "last_restored_account": "xrb_1mhdfre3zczr86mp44jd3xft1g1jg66jwkjtjqixmh6eajfexxti7nxcot9c",  
+  "restored_count": "1"
 }
 ```
 
@@ -2737,7 +2739,7 @@ Response:
 ```
 ### Optional "seed"  
 _version 18.0+_   
-Seed value (64 hexadecimal digits string, 256 bit). Changes seed for a new wallet to **seed** & returning last restored account from given seed   
+Seed value (64 hexadecimal digits string, 256 bit). Changes seed for a new wallet to **seed**, returning last restored account from given seed & restored count  
 
 ## Wallet destroy  
 _enable_control required_  
