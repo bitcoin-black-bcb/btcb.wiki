@@ -130,25 +130,25 @@ When initially starting the nano_node or nano_wallet as a service the following 
 NOTE: These options are only for developer use so please understand the impacts before use.
 
 ### --disable_backup
-Turns off automatic wallet backup process
+Turn off automatic wallet backup process
 
 ### --disable_lazy_bootstrap
-Turns off use of lazy bootstrap
+Turn off use of lazy bootstrap
 
 ### --disable_legacy_bootstrap
-Turns off use of legacy bootstrap
+Turn off use of legacy bootstrap
 
 ### --disable_wallet_bootstrap
-Turns off use of wallet-based bootstrap
+Turn off use of wallet-based bootstrap
 
 ### --disable_bootstrap_listener
-Turns off listener on the bootstrap network, relying only on live network for blocks (not recommended for live nodes)
+Turn off listener on the bootstrap network so incoming TCP (bootstrap) connections are rejected
 
 ### --disable_unchecked_cleanup
-Prevents periodic cleaning of unchecked table
+Prevent periodic cleaning of unchecked table
 
 ### --disable_unchecked_drop
-Drops existing entries in unchecked table
+Prevent drop of all unchecked entries at node/wallet start
 
 ### --fast_bootstrap
-Increases bootstrap processor limits to allow more blocks before hitting full state and verify/write more per database call
+Increase bootstrap processor limits to allow more blocks before hitting full state and verify/write more per database call
