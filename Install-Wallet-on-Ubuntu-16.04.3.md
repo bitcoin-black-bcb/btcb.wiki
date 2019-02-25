@@ -7,11 +7,11 @@
     sudo apt-get update && sudo apt-get upgrade
     sudo apt-get install git cmake g++ curl wget
   
-### Build Boost 1.66.0
+### Build Boost 1.67.0
 
-    wget -O boost_1_66_0.tar.gz https://netix.dl.sourceforge.net/project/boost/boost/1.66.0/boost_1_66_0.tar.gz
-    tar xzvf boost_1_66_0.tar.gz
-    cd boost_1_66_0
+    wget -O boost_1_67_0.tar.gz https://netix.dl.sourceforge.net/project/boost/boost/1.67.0/boost_1_67_0.tar.gz
+    tar xzvf boost_1_67_0.tar.gz
+    cd boost_1_67_0
     ./bootstrap.sh --with-libraries=filesystem,log,program_options,thread
     ./b2 --prefix=../[boost] link=static install   
     cd ..
