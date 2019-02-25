@@ -632,16 +632,23 @@ Response:
 
 ## Retrieve block  
 Retrieves a json representation of **block**  
+_Returns block account, amount, balance, block height in account chain & local timestamp since version 18.0_  
+_Returns subtype for state block since version 19.0_  
 Request:  
 ```
 {  
-  "action": "block",  
+  "action": "block_info",  
   "hash": "87434F8041869A01C8F6F263B87972D7BA443A72E0A97D7A3FD0CCC2358FD6F9"  
 }
 ```  
 Response:  
 ```
 {  
+  "block_account": "xrb_1ipx847tk8o46pwxt5qjdbncjqcbwcc1rrmqnkztrfjy5k7z4imsrata9est",  
+  "amount": "30000000000000000000000000000000000",  
+  "balance": "5606157000000000000000000000000000000",  
+  "height": "58",  
+  "local_timestamp": "0",  
   "contents" : "{\n    
       \"type\": \"state\",\n
       \"account\": \"xrb_1ipx847tk8o46pwxt5qjdbncjqcbwcc1rrmqnkztrfjy5k7z4imsrata9est\",\n    
@@ -652,11 +659,12 @@ Response:
       \"link_as_account\": \"xrb_1qato4k7z3spc8gq1zyd8xeqfbzsoxwo36a45ozbrxcatut7up8ohyardu1z\",\n    
       \"signature\": \"82D41BC16F313E4B2243D14DFFA2FB04679C540C2095FEE7EAE0F2F26880AD56DD48D87A7CC5DD760C5B2D76EE2C205506AA557BF00B60D8DEE312EC7343A501\",\n    
       \"work\": \"8a142e07a10996d5\"\n    
-   }\n"
+   }\n",  
+   "subtype": "send"  
 }
 ```
 
-Note: The `Balance` is a uint128. However, it will be a hex-encoded (like `0000000C9F2C9CD04674EDEA40000000` for [1 Mxrb](https://github.com/nanocurrency/nano-node/wiki/Distribution,-Mining-and-Units)) when the block is a *Send Block*. If the block is a *State-Block*, the same `Balance` will be a numeric-string (like `1000000000000000000000000000000`).
+Note: The `Balance` in contents is a uint128. However, it will be a hex-encoded (like `0000000C9F2C9CD04674EDEA40000000` for [1 Mxrb](https://github.com/nanocurrency/nano-node/wiki/Distribution,-Mining-and-Units)) when the block is a *Send Block*. If the block is a *State-Block*, the same `Balance` will be a numeric-string (like `1000000000000000000000000000000`).
 
 ### Optional "json_block"
 _version 19.0+_  
@@ -691,7 +699,7 @@ Response:
 ```
 
 ## Retrieve multiple blocks with additional info   
-Retrieves a json representations of **blocks** with transaction **amount** & block **account** 
+Retrieves a json representations of **blocks** with block **account**, transaction **amount**, block **balance**, block **height** in account chain, block local modification **timstamp** & **subtype** (for state blocks since version 19.0)
 Request:  
 ```
 {  
@@ -704,8 +712,11 @@ Response:
 {  
   "blocks" : {   
     "87434F8041869A01C8F6F263B87972D7BA443A72E0A97D7A3FD0CCC2358FD6F9": {   
-       "block_account": "xrb_1ipx847tk8o46pwxt5qjdbncjqcbwcc1rrmqnkztrfjy5k7z4imsrata9est",   
-       "amount": "30000000000000000000000000000000000",   
+         "block_account": "xrb_1ipx847tk8o46pwxt5qjdbncjqcbwcc1rrmqnkztrfjy5k7z4imsrata9est",  
+         "amount": "30000000000000000000000000000000000",  
+         "balance": "5606157000000000000000000000000000000",  
+         "height": "58",  
+         "local_timestamp": "0",  
        "contents": "{\n    
          \"type\": \"state\",\n
          \"account\": \"xrb_1ipx847tk8o46pwxt5qjdbncjqcbwcc1rrmqnkztrfjy5k7z4imsrata9est\",\n    
@@ -716,7 +727,8 @@ Response:
          \"link_as_account\": \"xrb_1qato4k7z3spc8gq1zyd8xeqfbzsoxwo36a45ozbrxcatut7up8ohyardu1z\",\n    
          \"signature\": \"82D41BC16F313E4B2243D14DFFA2FB04679C540C2095FEE7EAE0F2F26880AD56DD48D87A7CC5DD760C5B2D76EE2C205506AA557BF00B60D8DEE312EC7343A501\",\n    
          \"work\": \"8a142e07a10996d5\"\n    
-      }\n"
+      }\n",  
+      "subtype": "send"  
      }
   }
 }
@@ -3300,7 +3312,7 @@ https://localhost:8080/callback
 }
 ```  
 
-Send state blocks have special field "is_send"   
+Send state blocks have special fields "is_send" & "subtype"   
 ```
 {  
     "account": "xrb_1ipx847tk8o46pwxt5qjdbncjqcbwcc1rrmqnkztrfjy5k7z4imsrata9est",  
@@ -3317,7 +3329,8 @@ Send state blocks have special field "is_send"
             \"work\": \"13ae0ea3e2af9004\"\n    
          }\n",  
     "amount": "90000000000000000000000000000000000",   
-    "is_send": "true"  
+    "is_send": "true",  
+    "subtype": "send"  
 }
 ```  
 
