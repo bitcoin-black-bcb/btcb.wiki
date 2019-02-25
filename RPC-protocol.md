@@ -658,7 +658,7 @@ Response:
 
 Note: The `Balance` is a uint128. However, it will be a hex-encoded (like `0000000C9F2C9CD04674EDEA40000000` for [1 Mxrb](https://github.com/nanocurrency/nano-node/wiki/Distribution,-Mining-and-Units)) when the block is a *Send Block*. If the block is a *State-Block*, the same `Balance` will be a numeric-string (like `1000000000000000000000000000000`).
 
-### Optional "json_block"  
+### Optional "json_block"
 _version 19.0+_  
 Default "false". If "true", "contents" will contain a JSON subtree instead of a JSON string.
 
@@ -849,6 +849,11 @@ Response:
    "hash": "FF0144381CFF0B2C079A115E7ADA7E96F43FD219446E7524C48D1CC9900C4F17"   
 }
 ```
+
+### Optional "json_block"
+_version 19.0+_  
+Default "false". If "true", "block" must contain a JSON subtree instead of a JSON string.
+
 
 ## Bootstrap  
 Initialize bootstrap to specific **IP address** and **port**   
@@ -1708,6 +1713,9 @@ Boolean, false by default. Manually forcing fork resolution if processed block i
 ### Optional "subtype"  
 _version 18.0+_  
 String, empty by default. Additional check for state blocks subtype (send/receive/open/change/epoch). I.e. prevent accidental sending to incorrect accounts instead of receiving pending blocks   
+### Optional "json_block"
+_version 19.0+_  
+Default "false". If "true", "block" must contain a JSON subtree instead of a JSON string.
 
 ## Receive  
 _enable_control required_  
@@ -2100,7 +2108,12 @@ Response:
     \"work\": \"000bc55b014e807d\"   
   }"   
 }
-```  
+```
+
+#### Optional "json_block"
+_version 19.0+_  
+Default "false". If "true", the input "block" must contain a JSON subtree instead of a JSON string. In addition, the response block will be a JSON subtree.
+
 
 ### Sign block hash
 _Requires config.json modification. Set "enable_sign_hash" to "true"_  
