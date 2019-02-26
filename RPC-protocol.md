@@ -604,7 +604,7 @@ Response:
 ```  
 ### Optional "include_active"
 _version 15.0+_   
-Boolean, false by default. Include active blocks without finished confirmations 
+Boolean, false by default. Include active (not confirmed) blocks    
 Request:  
 ```
 {  
