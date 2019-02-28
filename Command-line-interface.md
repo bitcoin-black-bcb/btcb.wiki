@@ -77,14 +77,20 @@ Generates a adhoc random keypair and prints it to stdout
 ### --key_expand --key=`<key>`
 Derive public key and account number from `<key>`
 
+### --online_weight_clear
+Clear record history for long term online weight trending
+
+### --peer_clear
+Clear cached peers
+
 ### --snapshot
-Compact database and create snapshot, functions similar to vacuum but does not replace the existing database. Optional `--unchecked_clear`, `--delete_node_id`, `--clear_send_ids`
+Compact database and create snapshot, functions similar to vacuum but does not replace the existing database. Optional `--unchecked_clear`, `--delete_node_id`, `--clear_send_ids`, `--online_weight_clear`, `--peer_clear`
 
 ### --unchecked_clear
 Clear unchecked blocks
 
 ### --vacuum
-Compact database. If data_path is missing, the database in data directory is compacted. Optional `--unchecked_clear`, `--delete_node_id`, `--clear_send_ids`
+Compact database. If data_path is missing, the database in data directory is compacted. Optional `--unchecked_clear`, `--delete_node_id`, `--clear_send_ids`, `--online_weight_clear`, `--peer_clear`
 
 ### --version    
 Prints out version
