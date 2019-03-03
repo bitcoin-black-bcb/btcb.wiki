@@ -46,6 +46,7 @@ The RPC protocol accepts JSON HTTP POST requests. The following are RPC commands
     * [Rai to raw](#rai-to-raw)
 * Confirmation
     * [Confirm block](#block-confirm)
+    * [Confirmed block](#block-confirmed)
     * [Active confirmations](#confirmation-active)
     * [Confirmation history](#confirmation-history)
     * [Confirmation info](#confirmation-info)
@@ -195,8 +196,11 @@ Response:
     "balance": "235580100176034320859259343606608761791",   
     "modified_timestamp": "1501793775",   
     "block_count": "33"   
+    "confirmation_height" : "28"    # version 19.0+ only
 }
 ```
+
+_version 19.0+_   
 
 ### Optional "representative", "weight", "pending"  
 _version 9.0+_   
@@ -797,6 +801,22 @@ Response:
 ```
 {  
   "started": "1"  
+}
+```
+## Block confirmed
+_version 19.0+_   
+Uses the confirmation height of the account associated with this block to determine if this block has been cemented.   
+Request:  
+```
+{  
+  "action": "block_confirmed",  
+  "hash": "000D1BAEC8EC208142C99059B393051BAC8380F9B5A2E6B2489A277D81789F3F"  
+}
+```  
+Response:  
+```
+{  
+  "confirmed": "1"  
 }
 ```
 
