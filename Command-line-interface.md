@@ -11,6 +11,9 @@ Get the public key for `<account>`
 ### --clear_send_ids   
 Remove all send IDs from the database (dangerous: not intended for production use)
 
+### --confirmation_height_clear
+_version 19.0+_ Sets the confirmation heights of all accounts to 0 (use --account to only reset a single account). This can cause slowdowns for live blocks from accounts connecting to long-account chains, as they must also be confirmed.
+
 ### --daemon
 Start node daemon
 
@@ -85,6 +88,7 @@ Clear cached peers
 
 ### --snapshot
 Compact database and create snapshot, functions similar to vacuum but does not replace the existing database. Optional `--unchecked_clear`, `--delete_node_id`, `--clear_send_ids`, `--online_weight_clear`, `--peer_clear`
+Optional `--confirmation_height_clear` in version 19.0+
 
 ### --unchecked_clear
 Clear unchecked blocks
