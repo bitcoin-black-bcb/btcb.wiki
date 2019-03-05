@@ -803,22 +803,6 @@ Response:
   "started": "1"  
 }
 ```
-## Block confirmed
-_version 19.0+_   
-Uses the confirmation height of the account associated with this block to determine if this block has been cemented.   
-Request:  
-```
-{  
-  "action": "block_confirmed",  
-  "hash": "000D1BAEC8EC208142C99059B393051BAC8380F9B5A2E6B2489A277D81789F3F"  
-}
-```  
-Response:  
-```
-{  
-  "confirmed": "1"  
-}
-```
 
 ## Block count  
 Reports the number of blocks in the ledger and unchecked synchronizing blocks   
