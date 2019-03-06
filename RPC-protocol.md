@@ -46,7 +46,6 @@ The RPC protocol accepts JSON HTTP POST requests. The following are RPC commands
     * [Rai to raw](#rai-to-raw)
 * Confirmation
     * [Confirm block](#block-confirm)
-    * [Confirmed block](#block-confirmed)
     * [Active confirmations](#confirmation-active)
     * [Confirmation history](#confirmation-history)
     * [Confirmation info](#confirmation-info)
@@ -195,7 +194,7 @@ Response:
     "representative_block": "991CF190094C00F0B68E2E5F75F6BEE95A2E0BD93CEAA4A6734DB9F19B728948",   
     "balance": "235580100176034320859259343606608761791",   
     "modified_timestamp": "1501793775",   
-    "block_count": "33"   
+    "block_count": "33",   
     "confirmation_height" : "28"    # version 19.0+ only
 }
 ```
@@ -637,7 +636,7 @@ Response:
 ## Retrieve block  
 Retrieves a json representation of **block**  
 _Returns block account, amount, balance, block height in account chain & local timestamp since version 18.0_  
-_Returns subtype for state block since version 19.0_  
+_Returns confirmation status & subtype for state block since version 19.0_  
 Request:  
 ```
 {  
@@ -653,6 +652,7 @@ Response:
   "balance": "5606157000000000000000000000000000000",  
   "height": "58",  
   "local_timestamp": "0",  
+  "confirmed": "false",  
   "contents" : "{\n    
       \"type\": \"state\",\n
       \"account\": \"xrb_1ipx847tk8o46pwxt5qjdbncjqcbwcc1rrmqnkztrfjy5k7z4imsrata9est\",\n    
@@ -703,7 +703,7 @@ Response:
 ```
 
 ## Retrieve multiple blocks with additional info   
-Retrieves a json representations of **blocks** with block **account**, transaction **amount**, block **balance**, block **height** in account chain, block local modification **timstamp** & **subtype** (for state blocks since version 19.0)
+Retrieves a json representations of **blocks** with block **account**, transaction **amount**, block **balance**, block **height** in account chain, block local modification **timstamp**, block **confirmation status** (since version 19.0), **subtype** (for state blocks since version 19.0)
 Request:  
 ```
 {  
@@ -721,6 +721,7 @@ Response:
          "balance": "5606157000000000000000000000000000000",  
          "height": "58",  
          "local_timestamp": "0",  
+         "confirmed": "false",  
        "contents": "{\n    
          \"type\": \"state\",\n
          \"account\": \"xrb_1ipx847tk8o46pwxt5qjdbncjqcbwcc1rrmqnkztrfjy5k7z4imsrata9est\",\n    
