@@ -3188,6 +3188,10 @@ _version 14.0+_
 Boolean, false by default. If the optional `use_peers` parameter is set to `true`, then the node will query its work peers (if it has any).
 Without this parameter, the node will only generate work locally.
 
+### Optional "difficulty"  
+_version 19.0+_  
+Difficulty value (16 hexadecimal digits string, 64 bit). Uses **difficulty** value to generate work  
+
 ## Work get
 _enable_control required, version 8.0+_     
 Retrieves work for **account** in **wallet**  
