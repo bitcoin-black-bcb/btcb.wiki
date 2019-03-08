@@ -10,7 +10,7 @@ Compared to existing cryptocurrencies, the hash algorithm chosen is much less im
 # Key derivation function - Argon2
 The KDF is used for securing the account keys in the reference wallet.
 
-# Block interval - Instant
+# Block interval
 With Nano, each account has its own block chain and can update this chain independent of anyone else in the network.  This metric is actually non-applicable however we include it since it's a standard metric for other cryptocurrencies.
 
 # UDP message protocol
