@@ -1,5 +1,2 @@
-Btcb is designed to be a low latency, high throughput cryptocurrency http://btcb.org
-
-We've applied the philosophy of "Do one thing and do it well" giving you performance and scalability unmatched by any other platform.
-
-Btcb features instant transaction confirmation and has an incredibly low energy footprint.  If you're looking for technical details please see our [[Design features]] section.
+Bitcoin Black is a community based currency focused on a fair distribution and giving the power back to the people. Fee free & Instant transactions are made over a secure decentralized network with very low energy output.
+The current version of Bitcoin Black is built upon a code base fork of Nano. It is neither a hard fork or soft fork of Nano as it does not share the same chain.
