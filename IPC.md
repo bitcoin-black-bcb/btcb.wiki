@@ -1,16 +1,16 @@
 # Overview
-As of v18, the Nano node exposes a low level IPC interface over which multiple future APIs can be marshalled. Currently, the IPC interface supports the legacy RPC JSON format. The HTTP based RPC server is still available.
+As of v18, the Btcb node exposes a low level IPC interface over which multiple future APIs can be marshalled. Currently, the IPC interface supports the legacy RPC JSON format. The HTTP based RPC server is still available.
 
 ## Transports 
 TCP and unix domain sockets are supported. Named pipes and shared memory may be supported in future releases.
 
 ## IPC clients
 
-A demo web server written in Go is available at https://github.com/nanocurrency/rpc-go. This allows HTTP clients to make JSON requests via IPC, which is compatible with the existing format. The web server can communicate with a node over domain sockets or TCP.
+A demo web server written in Go is available at https://github.com/btcbcurrency/rpc-go. This allows HTTP clients to make JSON requests via IPC, which is compatible with the existing format. The web server can communicate with a node over domain sockets or TCP.
 
-A NodeJS client is available at https://github.com/meltingice/nano-ipc-js
+A NodeJS client is available at https://github.com/meltingice/btcb-ipc-js
 
-A Python client is being developed at https://github.com/guilhermelawless/nano-ipc-py
+A Python client is being developed at https://github.com/guilhermelawless/btcb-ipc-py
 
 ## Configuration
 On startup, the node will generate configuration options for IPC, one entry for each transport. By default, IPC is disabled.
@@ -24,7 +24,7 @@ On startup, the node will generate configuration options for IPC, one entry for 
    },
    "local": {
        "enable": "false",
-       "path": "\/tmp\/nano",
+       "path": "\/tmp\/btcb",
        "io_timeout": "15000"
      }
 }

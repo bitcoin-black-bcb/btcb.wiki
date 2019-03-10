@@ -10,20 +10,20 @@ The icon next to a node represents its view of the network state about a block
 # Usual confirmation
 In the typical case of a block created by a well behaved client, the block is received by all peers in the network, checked for validity, and republished if it hasn't been seen before.
 
-![Simple confirmation](https://raw.githubusercontent.com/nanocurrency/nano-node/master/images/confirmation%20-%20simple.gif)
+![Simple confirmation](https://raw.githubusercontent.com/btcbcurrency/btcb-node/master/images/confirmation%20-%20simple.gif)
 
 # What are forks
-A fork is when a misbehaved client creates two or more specifically crafted blocks which breaks the one-follows-another pattern of a block chain.  Ledgers can only have one block following another so peers need to figure out which block to agree on.  Forks can never happen accidentally so we don't give a preference as to which block survives, any extra forks are forgotten and anything that derives from them is rolled back. Nano resolves forks via a weighted voting system where representative nodes vote for the block they observe to have > 50% of the vote total and change their vote if they see their block has < 50% support. 
+A fork is when a misbehaved client creates two or more specifically crafted blocks which breaks the one-follows-another pattern of a block chain.  Ledgers can only have one block following another so peers need to figure out which block to agree on.  Forks can never happen accidentally so we don't give a preference as to which block survives, any extra forks are forgotten and anything that derives from them is rolled back. Btcb resolves forks via a weighted voting system where representative nodes vote for the block they observe to have > 50% of the vote total and change their vote if they see their block has < 50% support. 
 
 # Simple fork resolution
 Forks are easier to resolve when more time has passed between publishing branches.  If all nodes in the network have seen a block and a fork is published, the fork is quickly rejected.
 
-![Easy confirmation](https://github.com/nanocurrency/nano-node/blob/master/images/confirmation%20-%20easy.gif)
+![Easy confirmation](https://github.com/btcbcurrency/btcb-node/blob/master/images/confirmation%20-%20easy.gif)
 
 # Complex fork resolution
 Forks are the worst when there is very little time between when they're published.  Fork resolution exponentially converges over time and fork existence can be detected within a couple seconds.  Upon detection, receivers can insert a delay or elect to never receive blocks that have a fork.
 
-![Complex confirmation](https://github.com/nanocurrency/nano-node/blob/master/images/confirmation%20-%20complex.gif)
+![Complex confirmation](https://github.com/btcbcurrency/btcb-node/blob/master/images/confirmation%20-%20complex.gif)
 
 # Fork avoidance
 The vulnerable accounts in a fork situation are the forked account itself as well as any account that receives from the malicious account after the fork.  During the vote process if an existing block is voted out, all dependent blocks are rolled back in order to accommodate the winning block.  Unlike existing cryptocurrency systems, this rollback only affects the account involved in the fork instead of affecting all transactions during a time period.  

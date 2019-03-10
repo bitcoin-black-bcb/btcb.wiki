@@ -135,7 +135,7 @@ Prints default representative for `<wallet>`
 Set `<account>` as default representative for `<wallet>`
 
 ## Launch options
-When initially starting the nano_node or nano_wallet as a service the following launch options are available.
+When initially starting the btcb_node or btcb_wallet as a service the following launch options are available.
 
 NOTE: These options are only for developer use so please understand the impacts before use.
 

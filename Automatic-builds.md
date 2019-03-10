@@ -2,10 +2,10 @@ Windows:
 https://ci.appveyor.com/project/argakiig/raiblocks/history  
 
 Linux:  
-https://gitlab.com/nanocurrency/raiblocks/pipelines  
+https://gitlab.com/btcbcurrency/raiblocks/pipelines  
 
 Mac:  
-https://travis-ci.org/nanocurrency/nano-node
+https://travis-ci.org/btcbcurrency/btcb-node
 
 Docker:  
-nanocurrency/nano:latest  
+btcbcurrency/btcb:latest  

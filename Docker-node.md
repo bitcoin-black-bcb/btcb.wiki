@@ -1,6 +1,6 @@
-[![Docker Pulls](https://img.shields.io/docker/pulls/nanocurrency/nano.svg)](https://hub.docker.com/r/nanocurrency/nano/)
+[![Docker Pulls](https://img.shields.io/docker/pulls/btcbcurrency/btcb.svg)](https://hub.docker.com/r/btcbcurrency/btcb/)
 
-The fastest way to set up a Nano node is via a docker container from DockerHub.  You'll need a semi-recent version of Docker, Client Version ~ 1.5.0.
+The fastest way to set up a Btcb node is via a docker container from DockerHub.  You'll need a semi-recent version of Docker, Client Version ~ 1.5.0.
 
 ### Installation instructions
 
@@ -10,24 +10,24 @@ https://docs.docker.com/engine/installation
 
 #### Live Network
 ```bash
-docker pull nanocurrency/nano
+docker pull btcbcurrency/btcb
 ```
 
 #### Beta Network
 ```bash
-docker pull nanocurrency/nano-beta
+docker pull btcbcurrency/btcb-beta
 ```
 
 ### Running
 
 #### Live Network
 ```bash
-docker run -d -p 7075:7075/udp -p 7075:7075 -p [::1]:7076:7076 -v ~:/root --restart=unless-stopped nanocurrency/nano
+docker run -d -p 7075:7075/udp -p 7075:7075 -p [::1]:7076:7076 -v ~:/root --restart=unless-stopped btcbcurrency/btcb
 ```
 
 #### Beta Network
 ```bash
-docker run -d -p 54000:54000/udp -p 54000:54000 -p [::1]:55000:55000 -v ~:/root --restart=unless-stopped nanocurrency/nano-beta
+docker run -d -p 54000:54000/udp -p 54000:54000 -p [::1]:55000:55000 -v ~:/root --restart=unless-stopped btcbcurrency/btcb-beta
 ```
 
 This command:
@@ -38,7 +38,7 @@ This command:
 * Maps the RPC control port to the local adapter only `-p [::1]:7076:7076`
 * Maps the host's home directory to the guest /root directory `~:/root`
 * Restarts the container if it crashes `--restart=unless-stopped`
-* Specifies the container to execute (`nanocurrency/nano` for the Live network `nanocurrency/nano-beta` for the Beta network)
+* Specifies the container to execute (`btcbcurrency/btcb` for the Live network `btcbcurrency/btcb-beta` for the Beta network)
 
 This will put the data in a permanent location in your hosts's home directory, outside the docker container.
 
@@ -55,24 +55,24 @@ You'll need the container ID for the following commands. You can get it with `do
 First create a new wallet:
 
 ```bash
-docker exec <CONTAINERID> /usr/bin/nano_node --wallet_create
+docker exec <CONTAINERID> /usr/bin/btcb_node --wallet_create
 ```
 
 You should get a wallet ID which you need in the next step.
 
 ```bash
-docker exec <CONTAINERID> /usr/bin/nano_node --account_create --wallet=<WALLETID>
+docker exec <CONTAINERID> /usr/bin/btcb_node --account_create --wallet=<WALLETID>
 ```
 
-You get a new Nano address starting with xrb_1234… back.
+You get a new Btcb address starting with bcb_1234… back.
 
 To get your seed execute:
 
 ```bash
-docker exec <CONTAINERID> /usr/bin/nano_node --wallet_decrypt_unsafe --wallet=<WALLETID>
+docker exec <CONTAINERID> /usr/bin/btcb_node --wallet_decrypt_unsafe --wallet=<WALLETID>
 ```
 
-More information about the wallet backup is available here: [Wallet Backups](https://github.com/nanocurrency/nano-node/wiki/Wallet-Backups)
+More information about the wallet backup is available here: [Wallet Backups](https://github.com/btcbcurrency/btcb-node/wiki/Wallet-Backups)
 
 ### RPC interface
 
@@ -90,7 +90,7 @@ Or the blockcount:
 curl -d '{ "action" : "block_count" }' [::1]:7076
 ```
 
-All available RPC commands are listed here: [RPC protocol](https://github.com/nanocurrency/nano-node/wiki/RPC-protocol)
+All available RPC commands are listed here: [RPC protocol](https://github.com/btcbcurrency/btcb-node/wiki/RPC-protocol)
 
 ### Updating
 
@@ -116,18 +116,18 @@ Then pull the new image and run the image just like you did at first start.
 
 You can find reference material for using docker here: https://docs.docker.com/engine/reference/commandline/
 
-You can create a custom name for your container at the `docker run`command by adding e.g. `--name nanonode`.
+You can create a custom name for your container at the `docker run`command by adding e.g. `--name btcbnode`.
 
 Once set up, using bashrc to create an alias can save you time.
 
-For example (when `nanonode` is the name your docker container):
+For example (when `btcbnode` is the name your docker container):
 
-`docker exec nanonode /usr/bin/nano_node --diagnostics`
+`docker exec btcbnode /usr/bin/btcb_node --diagnostics`
 
 Can be shortened to:
 
-`nano-node --diagnostics`
+`btcb-node --diagnostics`
 
 By editing ~/.bashrc to add the alias:
 
-`alias nano-node='docker exec nanonode /usr/bin/nano_node'`
+`alias btcb-node='docker exec btcbnode /usr/bin/btcb_node'`

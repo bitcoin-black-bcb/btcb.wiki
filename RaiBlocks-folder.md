@@ -1,1 +1,1 @@
-[Moved](https://github.com/nanocurrency/nano-node/wiki/Nano-folder)
+[Moved](https://github.com/btcbcurrency/btcb-node/wiki/Btcb-folder)

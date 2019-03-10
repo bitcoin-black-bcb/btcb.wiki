@@ -1,10 +1,10 @@
 # Notes
-* This documentation is intended only for developers of the Nano Node software, and will not result in a supported configuration.  End-users are advised to use releases.
-* Using docker has been recommended as a faster method of installation: https://github.com/nanocurrency/nano-node/wiki/Docker-node
+* This documentation is intended only for developers of the Btcb Node software, and will not result in a supported configuration.  End-users are advised to use releases.
+* Using docker has been recommended as a faster method of installation: https://github.com/btcbcurrency/btcb-node/wiki/Docker-node
 
-**[Running node as a service](https://github.com/nanocurrency/nano-node/wiki/Running-nano_node-as-a-service)**
+**[Running node as a service](https://github.com/btcbcurrency/btcb-node/wiki/Running-btcb_node-as-a-service)**
     
-**To manage node, use [RPC commands](https://github.com/nanocurrency/nano-node/wiki/RPC-protocol) or [CLI](https://github.com/nanocurrency/nano-node/wiki/Command-line-interface)**   
+**To manage node, use [RPC commands](https://github.com/btcbcurrency/btcb-node/wiki/RPC-protocol) or [CLI](https://github.com/btcbcurrency/btcb-node/wiki/Command-line-interface)**   
 
 ***
 
@@ -26,14 +26,14 @@ cd boost_1_67_0
 ./b2 --prefix=../[boost] link=static install   
 cd ..
 ```
-### Building nano_node
+### Building btcb_node
 
 ```bash
-git clone --recursive https://github.com/nanocurrency/nano-node.git nano_build   
-cd nano_build   
+git clone --recursive https://github.com/btcbcurrency/btcb-node.git btcb_build   
+cd btcb_build   
 cmake -DBOOST_ROOT=../[boost]/ -G "Unix Makefiles"   
-make nano_node   
-cp nano_node ../nano_node && cd .. && ./nano_node --diagnostics
+make btcb_node   
+cp btcb_node ../btcb_node && cd .. && ./btcb_node --diagnostics
 ```
 
 # CentOS 7
@@ -72,14 +72,14 @@ tar xzvf boost_1_67_0.tar.gz && cd boost_1_67_0
 cd ..
 ```
 
-### Building nano_node
+### Building btcb_node
 
 ```bash
-git clone --recursive https://github.com/nanocurrency/nano-node.git nano_build   
-cd nano_build   
+git clone --recursive https://github.com/btcbcurrency/btcb-node.git btcb_build   
+cd btcb_build   
 cmake -DBOOST_ROOT=../[boost]/ -G "Unix Makefiles"   
-make nano_node   
-cp nano_node .. && cd .. && ./nano_node --diagnostics
+make btcb_node   
+cp btcb_node .. && cd .. && ./btcb_node --diagnostics
 ```
 
 # Ubuntu 16.04 on Digital Ocean Droplet
@@ -105,30 +105,30 @@ cd boost_1_67_0
 ./b2 --prefix=../[boost] link=static install  
 cd ..
 
-git clone https://github.com/nanocurrency/nano-node.git  
-cd nano-node/
+git clone https://github.com/btcbcurrency/btcb-node.git  
+cd btcb-node/
 
 git submodule init  
 git submodule update
 
 cmake -DBOOST_ROOT=../[boost]/ -G "Unix Makefiles" 
  
-make nano_node
+make btcb_node
 
-./nano_node --daemon
+./btcb_node --daemon
 
 # check block count  
-./nano_node --debug_block_count
+./btcb_node --debug_block_count
 ```
 
 # OSX
 
 ```
-git clone https://github.com/nanocurrency/nano-node.git
-cd nano-node 
+git clone https://github.com/btcbcurrency/btcb-node.git
+cd btcb-node 
 sh util/build_prep/bootstrap_boost.sh -m
 git submodule update --init --recursive
 cmake -DBOOST_ROOT=../[boost]/ -G "Unix Makefiles"
 make
-./nano_node/nano_node --daemon
+./btcb_node/btcb_node --daemon
 ```

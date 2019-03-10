@@ -42,14 +42,14 @@
             "::ffff:138.201.94.249"
         ],
         "preconfigured_representatives": [ // List of defaults representatives, which you delegate voting weight, of your wallet
-            "xrb_3arg3asgtigae3xckabaaewkx3bzsh7nwz7jkmjos79ihyaxwphhm6qgjps4",
-            "xrb_1stofnrxuz3cai7ze75o174bpm7scwj9jn3nxsn8ntzg784jf1gzn1jjdkou",
-            "xrb_1q3hqecaw15cjt7thbtxu3pbzr1eihtzzpzxguoc37bj1wc5ffoh7w74gi6p",
-            "xrb_3dmtrrws3pocycmbqwawk6xs7446qxa36fcncush4s1pejk16ksbmakis78m",
-            "xrb_3hd4ezdgsp15iemx7h81in7xz5tpxi43b6b41zn3qmwiuypankocw3awes5k",
-            "xrb_1awsn43we17c1oshdru4azeqjz9wii41dy8npubm4rg11so7dx3jtqgoeahy",
-            "xrb_1anrzcuwe64rwxzcco8dkhpyxpi8kd7zsjc1oeimpc3ppca4mrjtwnqposrs",
-            "xrb_1hza3f7wiiqa7ig3jczyxj5yo86yegcmqk3criaz838j91sxcckpfhbhhra1"
+            "bcb_3arg3asgtigae3xckabaaewkx3bzsh7nwz7jkmjos79ihyaxwphhm6qgjps4",
+            "bcb_1stofnrxuz3cai7ze75o174bpm7scwj9jn3nxsn8ntzg784jf1gzn1jjdkou",
+            "bcb_1q3hqecaw15cjt7thbtxu3pbzr1eihtzzpzxguoc37bj1wc5ffoh7w74gi6p",
+            "bcb_3dmtrrws3pocycmbqwawk6xs7446qxa36fcncush4s1pejk16ksbmakis78m",
+            "bcb_3hd4ezdgsp15iemx7h81in7xz5tpxi43b6b41zn3qmwiuypankocw3awes5k",
+            "bcb_1awsn43we17c1oshdru4azeqjz9wii41dy8npubm4rg11so7dx3jtqgoeahy",
+            "bcb_1anrzcuwe64rwxzcco8dkhpyxpi8kd7zsjc1oeimpc3ppca4mrjtwnqposrs",
+            "bcb_1hza3f7wiiqa7ig3jczyxj5yo86yegcmqk3criaz838j91sxcckpfhbhhra1"
         ],
         "online_weight_minimum": "60000000000000000000000000000000000000", // Online weight minimum required to confirm block
         "online_weight_quorum": "50", // Percentage of votes required to rollback blocks
@@ -66,7 +66,7 @@
         "allow_local_peers": "false", // To allow local host peering
         "signature_checker_threads": "1", // Number of threads to use for verifying signatures
         "unchecked_cutoff_time": "14400" // Number of seconds unchecked entry survives before being cleaned
-        "ipc": { // For more details about these options see the IPC section of the wiki: https://github.com/nanocurrency/nano-node/wiki/IPC
+        "ipc": { // For more details about these options see the IPC section of the wiki: https://github.com/btcbcurrency/btcb-node/wiki/IPC
             "tcp": {
                 "enable": "false",
                 "port": "7077",
@@ -74,7 +74,7 @@
             },
             "local": {
                 "enable": "false",
-                "path": "\/tmp\/nano",
+                "path": "\/tmp\/btcb",
                 "io_timeout": "15"
             }
         },
@@ -100,20 +100,20 @@
 
 ###  Windows
 ```bash
-C:\Users\<user>\AppData\Local\Nano\
+C:\Users\<user>\AppData\Local\Btcb\
 ```  
 ###  OSX
 ```bash
-/Users/<user>/Library/Nano/
+/Users/<user>/Library/Btcb/
 ```
 ### Linux
 ```bash
-/home/<user>/Nano/
+/home/<user>/Btcb/
 ```
 
 ## Configuration Options
 ### work_peers
-Used when offloading work generation to another node or service. Format must be ipv6, preceded by ::ffff: if ipv4, hostnames are not allowed at this time. Calls are made to the ip:port designated using the standard RPC format [work_generate](https://github.com/nanocurrency/nano-node/wiki/RPC-protocol#work-generate) 
+Used when offloading work generation to another node or service. Format must be ipv6, preceded by ::ffff: if ipv4, hostnames are not allowed at this time. Calls are made to the ip:port designated using the standard RPC format [work_generate](https://github.com/btcbcurrency/btcb-node/wiki/RPC-protocol#work-generate) 
 ```javascript
 "work_peers": [
     "::ffff:127.0.0.1:7076"

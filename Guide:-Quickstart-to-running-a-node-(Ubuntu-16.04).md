@@ -1,6 +1,6 @@
 # Notes
-* This documentation is intended only for developers of the Nano Node software, and will not result in a supported configuration.  End-users are advised to use releases.
-* Using docker has been recommended as a faster method of installation: https://github.com/nanocurrency/nano-node/wiki/Docker-node
+* This documentation is intended only for developers of the Btcb Node software, and will not result in a supported configuration.  End-users are advised to use releases.
+* Using docker has been recommended as a faster method of installation: https://github.com/btcbcurrency/btcb-node/wiki/Docker-node
 
 ### Install boost library
 ````
@@ -20,56 +20,56 @@ cd boost_1_66_0
 ./bootstrap.sh
 sudo ./b2 install
 ````
-### Download and extract nano node
+### Download and extract btcb node
 ````
 cd ~
-wget https://github.com/nanocurrency/nano-node/releases/download/V11.2/nano-11.2.0-Linux.tar.bz2
-tar xvf nano-11.2.0-Linux.tar.bz2
+wget https://github.com/btcbcurrency/btcb-node/releases/download/V11.2/btcb-11.2.0-Linux.tar.bz2
+tar xvf btcb-11.2.0-Linux.tar.bz2
 ````
 
-### Initiate nano_node to generate ~/Nano
+### Initiate btcb_node to generate ~/Btcb
 ````
- ./nano-node-11.2.0-Linux/bin/nano_node --daemon
+ ./btcb-node-11.2.0-Linux/bin/btcb_node --daemon
 ````
 _Press ctrl+c to kill process_
 
 ### Update config.json
 ````
-nano ~/Nano/config.json
+btcb ~/Btcb/config.json
 ````
 Change: "rpc_enable": "true"
 Save and quit
 
 
-### Find the path of the nano_node binary, as well as the user it will be run by
+### Find the path of the btcb_node binary, as well as the user it will be run by
 ````
-cd ~/nano-node-11.2.0-Linux/bin/
+cd ~/btcb-node-11.2.0-Linux/bin/
 pwd -P
 ````
-This should output something similar to: /home/stanley/nano-node-11.2.0-Linux/bin
+This should output something similar to: /home/stanley/btcb-node-11.2.0-Linux/bin
 Write down this path for our service file in a future step
 
 ````
 ls -l
 ````
-This should output something similar to: -rwxr-xr-x 1 stanley stanley 8.9M Feb 16 02:25 nano_node
-Write down the user and group (in this example, both the user and group is stanley) to the left of nano_node, this should be the same as your username
+This should output something similar to: -rwxr-xr-x 1 stanley stanley 8.9M Feb 16 02:25 btcb_node
+Write down the user and group (in this example, both the user and group is stanley) to the left of btcb_node, this should be the same as your username
 
 ### Create service file
 ````
-sudo touch /etc/systemd/system/nano_node.service   
-sudo chmod 664 /etc/systemd/system/nano_node.service   
-sudo nano /etc/systemd/system/nano_node.service  
+sudo touch /etc/systemd/system/btcb_node.service   
+sudo chmod 664 /etc/systemd/system/btcb_node.service   
+sudo btcb /etc/systemd/system/btcb_node.service  
 ````
 
 ### Service file
 ````
 [Unit]
-Description=Nano node service
+Description=Btcb node service
 After=network.target
 
 [Service]
-ExecStart=/home/stanley/nano-node-11.2.0-Linux/bin/nano_node --daemon #Update this with the link copied from the last step
+ExecStart=/home/stanley/btcb-node-11.2.0-Linux/bin/btcb_node --daemon #Update this with the link copied from the last step
 Restart=on-failure
 User=stanley #This user from the last step
 Group=stanley #The group from the last step
@@ -82,17 +82,17 @@ Be sure to remove the comments (the parts starting at #) as they may cause probl
 
 ### Start the service
 ````
-sudo service nano_node start
+sudo service btcb_node start
 ````
 
 ### Enable the node to run on boot
 ````
-sudo systemctl enable nano_node
+sudo systemctl enable btcb_node
 ````
 
-### Create a symlink to nano_node to easily access later
+### Create a symlink to btcb_node to easily access later
 ````
-ln -s ~/nano-node-11.2.0-Linux/bin/nano_node /usr/local/sbin/nano_node
+ln -s ~/btcb-node-11.2.0-Linux/bin/btcb_node /usr/local/sbin/btcb_node
 ````
 
 ### Voila!
@@ -100,6 +100,6 @@ You should now have a brand new node up and running, and the blocks syncing.
 
 ### Check Status
 ````
-nano_node --debug_block_count
+btcb_node --debug_block_count
 ````
-This will show you how far along the node is to syncing the blocks. You can compare this to the current block count at [https://www.nanode.co/blocks](https://www.nanode.co/blocks) to see how far along the syncing process your are
+This will show you how far along the node is to syncing the blocks. You can compare this to the current block count at [https://www.btcbde.co/blocks](https://www.btcbde.co/blocks) to see how far along the syncing process your are

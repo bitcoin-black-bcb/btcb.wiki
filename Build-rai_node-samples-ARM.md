@@ -1,1 +1,1 @@
-[Moved](https://github.com/nanocurrency/nano-node/wiki/Build-nano_node-samples-ARM)
+[Moved](https://github.com/btcbcurrency/btcb-node/wiki/Build-btcb_node-samples-ARM)

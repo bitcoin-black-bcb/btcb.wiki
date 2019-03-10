@@ -1,11 +1,11 @@
 # Notes
-* This documentation is intended only for developers of the Nano Node software, and will not result in a supported configuration.  End-users are advised to use releases.
-* Using docker has been recommended as a faster method of installation: https://github.com/nanocurrency/nano-node/wiki/Docker-node
+* This documentation is intended only for developers of the Btcb Node software, and will not result in a supported configuration.  End-users are advised to use releases.
+* Using docker has been recommended as a faster method of installation: https://github.com/btcbcurrency/btcb-node/wiki/Docker-node
 
 ## Required source
-* [Boost 1.67](http://www.boost.org/users/history/version_1_67_0.html) extracted to [boost.src] (OR `sh nano-node/util/build_prep/bootstrap_boost.sh -m`)
+* [Boost 1.67](http://www.boost.org/users/history/version_1_67_0.html) extracted to [boost.src] (OR `sh btcb-node/util/build_prep/bootstrap_boost.sh -m`)
 * (wallet) [Qt 5.x open source edition](https://www1.qt.io/download-open-source/) extracted to [qt.src]
-* Nano node source in [nano-node.src]
+* Btcb node source in [btcb-node.src]
 
 ## Required build tools
 * (macOS) XCode >= 7.3
@@ -16,7 +16,7 @@
 
 ## Build Boost 
 ### Option 1
-* Inside `nano-node` directory
+* Inside `btcb-node` directory
 * Run `sh util/build_prep/bootstrap_boost.sh -m`
 * This will build the required Boost libraries at `/usr/local/boost/`
 * That's it!
@@ -35,30 +35,30 @@
 ## CMake variables (`cmake -DVARNAME=VARVALUE`).
 * BOOST_ROOT [boost] (`/usr/local/boost/` if bootstrapped)
 * _CMAKE_BUILD_TYPE Release_ (default)
-* _ACTIVE_NETWORK nano_live_network_ (default)
+* _ACTIVE_NETWORK btcb_live_network_ (default)
 * Qt5_DIR [qt]lib/cmake/Qt5 (to build GUI wallet)
-* NANO_GUI ON (to build GUI wallet)
+* BTCB_GUI ON (to build GUI wallet)
 * ENABLE_AVX2 ON, _optional_ PERMUTE_WITH_GATHER ON, _optional_ PERMUTE_WITH_SHUFFLES ON (for CPU with AXV2 support, choose fastest method for your CPU with https://github.com/sneves/blake2-avx2/)
 * CRYPTOPP_CUSTOM ON (more conservative building of Crypto++ for wider range of systems)
-* NANO_SIMD_OPTIMIZATIONS OFF (Enable CPU-specific SIMD optimization: SSE/AVX or NEON, e.g.)
-* NANO_SECURE_RPC ON (to build node with TLS)
+* BTCB_SIMD_OPTIMIZATIONS OFF (Enable CPU-specific SIMD optimization: SSE/AVX or NEON, e.g.)
+* BTCB_SECURE_RPC ON (to build node with TLS)
 
-## Build Nano
+## Build Btcb
 * `git submodule update --init --recursive`
 * Generate with cmake then build with your compiler
-* (*nix) to build node without GUI execute: `make nano_node`
-* (*nix) to build wallet with GUI execute: `make nano_wallet`
+* (*nix) to build node without GUI execute: `make btcb_node`
+* (*nix) to build wallet with GUI execute: `make btcb_wallet`
 
 ## Building a package
 * (macOS) `cpack -G "DragNDrop"`
 * (Windows) `cpack -G "NSIS"`
 * (*nix) `cpack -G "TBZ2"`
 
-## Testing Nano
-* In order to run the tests, the corresponding CMake variable must be set: `-D NANO_TEST=ON`.
+## Testing Btcb
+* In order to run the tests, the corresponding CMake variable must be set: `-D BTCB_TEST=ON`.
 * With this variable set, make will also build test files, and will produce `core_test` and `slow_test` binaries, which can be executed like `./core_test`.
-* To run a node on the test network, set CMake variable: `-DACTIVE_NETWORK=nano_test_network`
+* To run a node on the test network, set CMake variable: `-DACTIVE_NETWORK=btcb_test_network`
 
 ## Beta Network Participation
-* More information can be found [Here](https://beta.nano.org)
-* To run a node on the beta network, set CMake variable: `-DACTIVE_NETWORK=nano_beta_network`
+* More information can be found [Here](https://beta.btcb.org)
+* To run a node on the beta network, set CMake variable: `-DACTIVE_NETWORK=btcb_beta_network`

@@ -1,5 +1,5 @@
 # Signing algorithm - ED25519
-ED25519 is an elliptic curve algorithm developed in an academic setting with a focus on security from side channel attack, performance, and fixing a lot of the little annoyances in most elliptic curve systems.  More information can be found here http://ed25519.cr.yp.to/. However, it should be noted that instead of using SHA-512 in the key derivation function, Nano uses Blake2b.
+ED25519 is an elliptic curve algorithm developed in an academic setting with a focus on security from side channel attack, performance, and fixing a lot of the little annoyances in most elliptic curve systems.  More information can be found here http://ed25519.cr.yp.to/. However, it should be noted that instead of using SHA-512 in the key derivation function, Btcb uses Blake2b.
 `0000000000000000000000000000000000000000000000000000000000000000 -> 3B6A27BCCEB6A42D62A3A8D02A6F0D73653215771DE243A63AC048A18B59DA29 //incorrect, sha512 has been used`
 
 `0000000000000000000000000000000000000000000000000000000000000000 -> 19D3D919475DEED4696B5D13018151D1AF88B2BD3BCFF048B45031C1F36D1858 //correct, blake2b digested the seed`
@@ -11,7 +11,7 @@ Compared to existing cryptocurrencies, the hash algorithm chosen is much less im
 The KDF is used for securing the account keys in the reference wallet.
 
 # Block interval
-With Nano, each account has its own block chain and can update this chain independent of anyone else in the network.  This metric is actually non-applicable however we include it since it's a standard metric for other cryptocurrencies.
+With Btcb, each account has its own block chain and can update this chain independent of anyone else in the network.  This metric is actually non-applicable however we include it since it's a standard metric for other cryptocurrencies.
 
 # UDP message protocol
 Our system is designed to operate indefinitely using the minimum amount of computing resources as possible.  All messages in the system were designed to be stateless and fit within a single UDP packet.  This also makes it easier for lite peers with intermittent connectivity to participate in the network without reestablishing short-term TCP connections.  TCP is used only for new peers when they want to bootstrap the block chains in a bulk fashion.

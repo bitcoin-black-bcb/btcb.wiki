@@ -1,1 +1,1 @@
-[Moved](https://github.com/nanocurrency/nano-node/wiki/Running-nano_node-as-a-service)
+[Moved](https://github.com/btcbcurrency/btcb-node/wiki/Running-btcb_node-as-a-service)

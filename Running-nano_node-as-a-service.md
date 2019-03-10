@@ -1,14 +1,14 @@
-* See [this GitHub gist for a tutorial on getting nano_node running on an Ubuntu EC2 instance](https://gist.github.com/numtel/96dd51106f0e7e25c50dcf4a4f119499).
+* See [this GitHub gist for a tutorial on getting btcb_node running on an Ubuntu EC2 instance](https://gist.github.com/numtel/96dd51106f0e7e25c50dcf4a4f119499).
 
-**To enable RPC for node edit [config.json](https://github.com/nanocurrency/nano-node/wiki/config.json) after first launch**   
+**To enable RPC for node edit [config.json](https://github.com/btcbcurrency/btcb-node/wiki/config.json) after first launch**   
 
-    ./nano_node --daemon  
-    sed -i 's/"rpc_enable": "false"/"rpc_enable": "true"/g' ~/Nano/config.json   
-    sed -i 's/"enable_control": "false"/"enable_control": "true"/g' ~/Nano/config.json  
+    ./btcb_node --daemon  
+    sed -i 's/"rpc_enable": "false"/"rpc_enable": "true"/g' ~/Btcb/config.json   
+    sed -i 's/"enable_control": "false"/"enable_control": "true"/g' ~/Btcb/config.json  
 
-**Launch nano_node in test mode**   
+**Launch btcb_node in test mode**   
 
-    ./nano_node --daemon
+    ./btcb_node --daemon
 
 **Check if RPC is enabled with curl (use different terminal or session)**   
 
@@ -18,36 +18,36 @@
 
     curl -g -d '{ "action": "stop" }' '[::1]:7076'
 
-**Launch nano_node as a service with systemd**   
+**Launch btcb_node as a service with systemd**   
 
-    sudo touch /etc/systemd/system/nano_node.service   
-    sudo chmod 664 /etc/systemd/system/nano_node.service   
-    sudo nano /etc/systemd/system/nano_node.service   
+    sudo touch /etc/systemd/system/btcb_node.service   
+    sudo chmod 664 /etc/systemd/system/btcb_node.service   
+    sudo btcb /etc/systemd/system/btcb_node.service   
 
 >_Paste your specific user, group, path settings (example)_   
     
     [Unit]
-    Description=Nano node service
+    Description=Btcb node service
     After=network.target
     
     [Service]
-    ExecStart=/path_to_nano_node/nano_node --daemon
+    ExecStart=/path_to_btcb_node/btcb_node --daemon
     Restart=on-failure
     User=username
     Group=groupname
 
     [Install]
     WantedBy=multi-user.target
->_Start nano_node service_    
+>_Start btcb_node service_    
 
-    sudo service nano_node start
+    sudo service btcb_node start
 
 >_Enable at startup_    
 
-    sudo systemctl enable nano_node
+    sudo systemctl enable btcb_node
     
     
-**To manage node, use [RPC commands](https://github.com/nanocurrency/nano-node/wiki/RPC-protocol) or [CLI](https://github.com/nanocurrency/nano-node/wiki/Command-line-interface)**  
+**To manage node, use [RPC commands](https://github.com/btcbcurrency/btcb-node/wiki/RPC-protocol) or [CLI](https://github.com/btcbcurrency/btcb-node/wiki/Command-line-interface)**  
 
 ***
 
@@ -60,4 +60,4 @@ Increase max open files limit. Edit /etc/security/limits.conf & add
     root            soft    nofile          65535    
     root            hard    nofile          65535    
 ```
-Then restart session & nano_node service. Check changes with `ulimit -n`
+Then restart session & btcb_node service. Check changes with `ulimit -n`
